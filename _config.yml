@@ -1,0 +1,71 @@
+# ── 판소리아르츠 블로그 설정 ─────────────────────────────
+title: "판소리아르츠"
+tagline: "재미있는 국악과 판소리 이야기"
+description: "경남 김해 판소리아르츠가 들려주는 국악과 판소리 이야기. 어려운 전문용어와 한자는 그 자리에서 쉽게 풀어 씁니다. 초등학생도 술술 읽을 수 있어요."
+
+url: "https://pansoriarts.github.io"
+baseurl: ""
+lang: ko
+timezone: Asia/Seoul
+
+author:
+  name: "판소리아르츠"
+
+# ── 빌드 ──────────────────────────────────────────────
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  auto_ids: true
+  hard_wrap: false
+  syntax_highlighter_opts:
+    block:
+      line_numbers: false
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+permalink: /:year/:month/:day/:title/
+future: false
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+
+# ── 기본 레이아웃 ───────────────────────────────────────
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "page"
+
+# ── 메뉴 ──────────────────────────────────────────────
+nav:
+  - title: "홈"
+    url: "/"
+  - title: "국악 이야기"
+    url: "/posts/"
+  - title: "판소리아르츠"
+    url: "/about/"
+
+# ── 분류 이름 ──────────────────────────────────────────
+categories:
+  - name: "국악 기초"
+    slug: "basics"
+  - name: "판소리"
+    slug: "pansori"
+  - name: "우리 학원"
+    slug: "academy"

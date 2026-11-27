@@ -1,0 +1,19 @@
+---
+layout: default
+---
+<div class="wrap">
+  <article class="page">
+    <header class="page-header">
+      {%- if page.kicker %}
+      <p class="post-kicker">{{ page.kicker }}</p>
+      {%- endif %}
+      <h1 class="page-title">{{ page.title }}</h1>
+      {%- if page.description %}
+      <p class="page-lead">{{ page.description }}</p>
+      {%- endif %}
+    </header>
+    <div class="page-body">
+      {{ content }}
+    </div>
+  </article>
+</div>

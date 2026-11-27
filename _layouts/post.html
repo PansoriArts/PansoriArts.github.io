@@ -1,0 +1,51 @@
+---
+layout: default
+---
+<div class="wrap">
+  <article class="post">
+    <header class="post-header">
+      <p class="post-kicker">{% if page.categories.size > 0 %}{{ page.categories | join: " · " }}{% else %}{{ site.title }}{% endif %}</p>
+      <h1 class="post-title">{{ page.title }}</h1>
+      {%- if page.description %}
+      <p class="post-subtitle">{{ page.description }}</p>
+      {%- endif %}
+      <p class="post-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time>
+        · {{ site.author.name }} 글
+      </p>
+    </header>
+
+    <div class="post-body">
+      {{ content }}
+    </div>
+
+    {%- if page.tags.size > 0 %}
+    <div class="tag-row">
+      {%- for tag in page.tags %}
+      <span class="chip chip-quiet">#{{ tag }}</span>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+
+    <nav class="post-nav" aria-label="다른 글">
+      {%- if page.previous %}
+      <a class="post-nav-item" href="{{ page.previous.url | relative_url }}">
+        <span class="post-nav-label">이전 글</span>
+        <span class="post-nav-title">{{ page.previous.title }}</span>
+      </a>
+      {%- endif %}
+      {%- if page.next %}
+      <a class="post-nav-item post-nav-next" href="{{ page.next.url | relative_url }}">
+        <span class="post-nav-label">다음 글</span>
+        <span class="post-nav-title">{{ page.next.title }}</span>
+      </a>
+      {%- endif %}
+    </nav>
+
+    <aside class="post-cta">
+      <h2>판소리아르츠에서 함께 배워요</h2>
+      <p>김해에서 유아반·초등반·성인반·시니어반을 운영하고 있습니다. 초등학생들로 이루어진 <strong>판소리아르츠 예술단</strong>도 무대를 만들어 가고 있어요.</p>
+      <a class="button button-small" href="{{ '/about/' | relative_url }}">학원 소개 보기</a>
+    </aside>
+  </article>
+</div>

@@ -1,0 +1,34 @@
+---
+layout: default
+---
+<div class="wrap">
+  <header class="page-header">
+    <p class="post-kicker">글 모아 보기</p>
+    <h1 class="page-title">{{ page.title }}</h1>
+    {%- if page.description %}
+    <p class="page-lead">{{ page.description }}</p>
+    {%- endif %}
+  </header>
+
+  {%- assign by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+  {%- for year in by_year %}
+  <section class="section archive-year">
+    <h2 class="archive-year-title">{{ year.name }}년 <span class="archive-count">{{ year.items.size }}편</span></h2>
+    <ul class="archive-list">
+      {%- for post in year.items %}
+      <li>
+        <a href="{{ post.url | relative_url }}">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-m월 %-d일" }}</time>
+          <span class="archive-title">{{ post.title }}</span>
+          {%- if post.categories.size > 0 %}<span class="chip chip-quiet">{{ post.categories.first }}</span>{% endif %}
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endfor %}
+
+  {%- if site.posts.size == 0 %}
+  <p>아직 올린 글이 없습니다.</p>
+  {%- endif %}
+</div>

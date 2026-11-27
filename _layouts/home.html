@@ -1,0 +1,63 @@
+---
+layout: default
+---
+<div class="wrap">
+  <section class="hero">
+    <p class="hero-kicker">김해 판소리아르츠</p>
+    <h1 class="hero-title">국악은 어렵지 않아요,<br>한 번 들어 보면 재미있어요</h1>
+    <p class="hero-lead">
+      {{ site.title }}는 경남 김해에서 아이부터 어른까지 국악과 판소리를 가르치는 곳입니다.
+      이 블로그에는 <strong>국악 이야기</strong>와 <strong>판소리 이야기</strong>를 쉽고 재미있게 풀어 씁니다.
+      어려운 한자나 전문용어가 나오면 그 자리에서 바로 뜻을 알려 드릴게요.
+    </p>
+    <div class="hero-actions">
+      <a class="button" href="{{ '/posts/' | relative_url }}">글 모아 보기</a>
+      <a class="button button-quiet" href="{{ '/about/' | relative_url }}">판소리아르츠 소개</a>
+    </div>
+  </section>
+
+  {%- if site.posts.size > 0 %}
+  <section class="section">
+    <div class="section-head">
+      <h2>새로 올린 글</h2>
+      <a class="section-more" href="{{ '/posts/' | relative_url }}">전체 글 보기 →</a>
+    </div>
+    <ul class="post-list">
+      {%- for post in site.posts limit: 6 %}
+      <li class="post-item">
+        <a class="post-item-link" href="{{ post.url | relative_url }}">
+          <span class="post-item-date">{{ post.date | date: "%Y년 %-m월 %-d일" }}</span>
+          {%- if post.categories.size > 0 %}
+          <span class="chip">{{ post.categories.first }}</span>
+          {%- endif %}
+          <h3 class="post-item-title">{{ post.title }}</h3>
+          <p class="post-item-desc">{% if post.description %}{{ post.description }}{% else %}{{ post.excerpt | strip_html | truncate: 130 }}{% endif %}</p>
+          <span class="post-item-more">읽어 보기</span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  <section class="section section-soft">
+    <h2 class="section-title">이 블로그에서 다루는 것</h2>
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-icon" aria-hidden="true">🎵</span>
+        <h3>국악의 기초</h3>
+        <p>국악이 무엇인지, 정악(正樂)과 민속악(民俗樂)은 어떻게 다른지, 장단(長短)과 악기는 어떤 것이 있는지 차근차근 알려 드립니다.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon" aria-hidden="true">🥁</span>
+        <h3>판소리 이야기</h3>
+        <p>소리꾼과 고수(鼓手), 추임새와 아니리, 다섯 마당의 줄거리까지. 판소리를 들을 때 더 재미있어지는 이야기들입니다.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon" aria-hidden="true">🎭</span>
+        <h3>우리들의 무대</h3>
+        <p>유아반부터 시니어반까지, 그리고 초등학생들로 이루어진 판소리아르츠 예술단이 만들어 가는 무대 이야기입니다.</p>
+      </div>
+    </div>
+  </section>
+</div>
