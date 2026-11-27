@@ -7,7 +7,7 @@ layout: default
       {%- if page.kicker %}
       <p class="post-kicker">{{ page.kicker }}</p>
       {%- endif %}
-      <h1 class="page-title">{{ page.title }}</h1>
+      <h1 class="page-title">{{ page.heading | default: page.title }}</h1>
       {%- if page.description %}
       <p class="page-lead">{{ page.description }}</p>
       {%- endif %}

@@ -1,6 +1,7 @@
 ---
 layout: page
-title: 판소리아르츠
+title: 판소리아르츠 소개
+heading: 판소리아르츠
 kicker: 학원 소개
 description: 경남 김해에서 판소리와 국악을 가르치는 판소리아르츠입니다. 유아반·초등반·성인반·시니어반과 초등학생 예술단이 함께하고 있습니다.
 permalink: /about/

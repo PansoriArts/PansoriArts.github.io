@@ -641,9 +641,10 @@ img { max-width: 100%; height: auto; display: block; }
 .class-card {
   padding: 20px;
   background: var(--card);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: 12px;
   box-shadow: var(--shadow);
+  border-top: 3px solid var(--red);
 }
 .class-card h3 {
   margin: 0 0 8px;
@@ -766,7 +767,12 @@ img { max-width: 100%; height: auto; display: block; }
   .hero { padding: 40px 0 34px; }
   .post, .page { padding-top: 32px; }
   .post-body h2, .page-body h2 { font-size: 21px; }
-  .post-body table, .page-body table { font-size: 14px; }
+  .post-body table, .page-body table { font-size: 14px; display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .post-body thead, .page-body thead { display: table-header-group; }
+  .post-body tbody, .page-body tbody { display: table-row-group; }
+  .post-body tr, .page-body tr { display: table-row; }
+  .post-body th, .page-body th { display: table-cell; }
+  .post-body td, .page-body td { display: table-cell; }
   .post-body th, .post-body td,
   .page-body th, .page-body td { padding: 9px 10px; }
   .post-nav-next { text-align: left; }
