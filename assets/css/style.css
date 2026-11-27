@@ -414,7 +414,9 @@ img { max-width: 100%; height: auto; display: block; }
   font-size: 24px;
   line-height: 1.5;
   letter-spacing: -0.015em;
+  scroll-margin-top: 92px;
 }
+.post-body h3, .page-body h3 { scroll-margin-top: 92px; }
 
 .post-body h3, .page-body h3 {
   margin: 2em 0 .6em;
@@ -435,7 +437,7 @@ img { max-width: 100%; height: auto; display: block; }
 .post-body strong, .page-body strong {
   font-weight: 700;
   color: var(--ink);
-  background: linear-gradient(transparent 62%, rgba(169, 128, 31, .22) 62%);
+  background: linear-gradient(transparent 64%, rgba(169, 128, 31, .17) 64%);
   padding-bottom: 1px;
 }
 
@@ -812,7 +814,7 @@ img { max-width: 100%; height: auto; display: block; }
   .tip strong { color: #eaf4fa; }
   .tip::before { color: #10202a; }
   .callout { background: linear-gradient(160deg, #2b1f1c, #241c19 70%); border-color: #45302a; }
-  .post-body strong, .page-body strong { background: linear-gradient(transparent 62%, rgba(200, 162, 90, .22) 62%); }
+  .post-body strong, .page-body strong { background: linear-gradient(transparent 64%, rgba(200, 162, 90, .2) 64%); }
 }
 
 /* ── 인쇄 ───────────────────────────────────────────── */
