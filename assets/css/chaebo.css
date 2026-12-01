@@ -1,0 +1,278 @@
+/* ============================================================
+   채보 도우미 — 블로그(한지 톤) 안에서 쓰는 화면
+   ============================================================ */
+
+.chaebo-wrap { max-width: 980px; }
+
+.chaebo-head { padding-top: 40px; }
+
+.chaebo-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 22px;
+  margin-bottom: 16px;
+}
+
+.chaebo-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.chaebo-step .num {
+  flex: 0 0 auto;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--red-wash);
+  color: var(--red-deep);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+/* ── 안내 + 동의 ─────────────────────────────────────── */
+.chaebo-guide {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+.chaebo-guide li { position: relative; padding-left: 14px; margin-bottom: 3px; }
+.chaebo-guide li::before {
+  content: "";
+  position: absolute; left: 2px; top: .82em;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--red);
+}
+.chaebo-guide strong { color: var(--ink); }
+
+.chaebo-consent {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 13px 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.chaebo-consent input {
+  flex: 0 0 auto;
+  width: 19px; height: 19px;
+  margin: 3px 0 0;
+  accent-color: var(--red);
+  cursor: pointer;
+}
+.chaebo-consent strong { color: var(--ink); }
+
+/* ── 파일 선택 ──────────────────────────────────────── */
+.chaebo-pick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 26px 18px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.chaebo-pick:hover,
+.chaebo-pick.is-over {
+  background: var(--red-wash);
+  border-color: var(--red);
+  color: var(--red-deep);
+}
+.chaebo-pick.is-locked { opacity: .62; }
+.chaebo-pick b { color: var(--ink); font-weight: 700; }
+.chaebo-pick small { display: block; margin-top: 4px; font-size: 13px; color: var(--ink-faint); }
+
+.chaebo-limits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13.5px;
+  color: var(--ink-faint);
+}
+.chaebo-limits li::before { content: "· "; }
+
+.chaebo-usage {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-faint);
+}
+.chaebo-usage.is-empty { color: var(--red-deep); font-weight: 600; }
+
+.chaebo-msg {
+  margin: 12px 0 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  min-height: 0;
+}
+.chaebo-msg:empty { display: none; }
+.chaebo-msg.is-error { color: var(--red-deep); font-weight: 600; }
+.chaebo-msg.is-busy { color: var(--blue); }
+
+.chaebo-progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin: 14px 0 0;
+  appearance: none;
+  border-radius: 999px;
+  background: var(--paper-deep);
+  overflow: hidden;
+}
+.chaebo-progress[hidden] { display: none; }
+.chaebo-progress::-webkit-progress-bar { background: var(--paper-deep); border-radius: 999px; }
+.chaebo-progress::-webkit-progress-value { background: var(--red); border-radius: 999px; }
+.chaebo-progress::-moz-progress-bar { background: var(--red); border-radius: 999px; }
+
+/* ── 그래프 ─────────────────────────────────────────── */
+.chaebo-stage { margin-top: 26px; }
+
+.chaebo-file-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--ink-faint);
+}
+.chaebo-file-line strong {
+  font-size: 14.5px;
+  color: var(--ink);
+  font-weight: 600;
+  word-break: break-all;
+}
+.chaebo-upload { font-size: 13px; }
+.chaebo-upload.is-ok { color: var(--green); }
+.chaebo-upload.is-warn { color: var(--gold); }
+
+.chaebo-graph {
+  position: relative;
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 8px 4px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+#chaebo-canvas {
+  display: block;
+  width: 100%;
+  height: 380px;
+  touch-action: pan-y;
+}
+@media (max-width: 640px) {
+  #chaebo-canvas { height: 300px; }
+}
+
+.chaebo-readout {
+  display: flex;
+  align-items: center;
+  min-height: 22px;
+  margin: 2px 4px 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  letter-spacing: -.01em;
+}
+
+.chaebo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 14px;
+}
+
+.chaebo-time {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.chaebo-btn {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink-soft);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13.5px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.chaebo-btn:hover { background: var(--paper-deep); color: var(--ink); }
+.chaebo-btn.is-on {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff8f3;
+  font-weight: 600;
+}
+.chaebo-btn-play {
+  min-width: 84px;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fbf7ef;
+  font-weight: 600;
+}
+.chaebo-btn-play:hover { background: var(--red-deep); border-color: var(--red-deep); color: #fff8f3; }
+
+.chaebo-group { display: flex; align-items: center; gap: 4px; }
+.chaebo-group-label {
+  font-size: 12.5px;
+  color: var(--ink-faint);
+  margin-right: 2px;
+}
+
+.chaebo-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 2px 4px;
+  font-size: 12.5px;
+  color: var(--ink-faint);
+}
+.chaebo-legend .bar {
+  flex: 0 1 160px;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2D6CFF 0%, #00B8FF 28%, #9B5CFF 52%, #FF7A18 76%, #FF1744 100%);
+}
+
+.chaebo-hint {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--ink-faint);
+}
+
+.chaebo-audio { display: none; }
