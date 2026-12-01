@@ -58,6 +58,8 @@ nav:
     url: "/"
   - title: "국악 이야기"
     url: "/posts/"
+  - title: "채보 도우미"
+    url: "/chaebo/"
   - title: "판소리아르츠"
     url: "/about/"
 
