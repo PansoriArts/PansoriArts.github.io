@@ -1,0 +1,190 @@
+---
+layout: default
+title: 글 관리
+description: 판소리아르츠 블로그에 새 글을 쓰고 기존 글을 고치는 화면입니다.
+permalink: /admin/
+sitemap: false
+---
+<link rel="stylesheet" href="https://uicdn.toast.com/editor/3.2.3/toastui-editor.min.css">
+<link rel="stylesheet" href="{{ '/assets/css/admin.css' | relative_url }}">
+
+<div class="admin" id="admin">
+  <div class="admin-inner">
+
+    <!-- ── 글 목록 ─────────────────────────────────────── -->
+    <section class="view" id="view-list">
+      <header class="admin-head">
+        <p class="admin-kicker">글 관리</p>
+        <h1 class="admin-title">블로그 글 쓰기 · 고치기</h1>
+        <p class="admin-lead">새 글을 쓰고, 있는 글을 고치고, 필요 없는 글을 지울 수 있습니다. 저장하면 1분 안에 블로그에 올라갑니다.</p>
+      </header>
+
+      <section class="card token-card" id="token-card" aria-labelledby="token-title">
+        <div class="card-head token-head">
+          <div>
+            <h2 id="token-title">GitHub 열쇠(토큰) 넣기</h2>
+            <p class="token-status" id="token-status">처음 한 번만 넣으면 이 브라우저에서 계속 씁니다.</p>
+          </div>
+          <span class="badge" id="token-badge">필요</span>
+        </div>
+
+        <div class="token-body" id="token-body">
+          <ol class="token-steps">
+            <li><a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener">GitHub 토큰 만들기</a>를 엽니다. 로그인이 안 되어 있으면 GitHub 로그인을 먼저 해 주세요.</li>
+            <li><strong>Repository access</strong>에서 <em>Only select repositories</em>를 고르고 <strong>PansoriArts.github.io</strong>를 선택합니다.</li>
+            <li><strong>Permissions</strong> → <em>Repository permissions</em> → <strong>Contents</strong>를 <em>Read and write</em>로 바꿉니다.</li>
+            <li><em>Generate token</em>으로 만든 열쇠(<code>github_pat_…</code>)를 복사해 아래에 붙여넣고 <strong>저장</strong>을 누릅니다.</li>
+          </ol>
+          <form class="token-form" id="token-form">
+            <label class="sr-only" for="token-input">GitHub 토큰</label>
+            <input id="token-input" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+            <button class="btn btn-primary" type="submit">저장</button>
+          </form>
+          <p class="hint">토큰은 이 브라우저에만 저장되고, 블로그 파일에는 들어가지 않습니다. 다른 기기에서는 그 기기에서 한 번 더 넣어 주세요.</p>
+        </div>
+
+        <div class="token-saved" id="token-saved" hidden>
+          <p id="token-saved-text">토큰이 저장되어 있습니다. 이 브라우저에서는 다시 넣지 않아도 됩니다.</p>
+          <div class="row-actions">
+            <button class="btn btn-quiet" id="token-change" type="button">토큰 바꾸기</button>
+            <button class="btn btn-quiet" id="token-clear" type="button">토큰 지우기</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card list-card">
+        <div class="card-head">
+          <h2>글 목록 <span class="count" id="post-count"></span></h2>
+          <div class="row-actions">
+            <button class="btn btn-quiet" id="refresh-btn" type="button">새로 고침</button>
+            <button class="btn btn-primary" id="new-post-btn" type="button">새 글 쓰기</button>
+          </div>
+        </div>
+        <ul class="post-list" id="post-list">
+          <li class="empty">글을 불러오는 중…</li>
+        </ul>
+        <p class="hint list-hint" id="list-hint"></p>
+      </section>
+
+      <section class="card list-card">
+        <div class="card-head">
+          <h2>소개 페이지</h2>
+        </div>
+        <ul class="post-list" id="page-list">
+          <li class="empty">불러오는 중…</li>
+        </ul>
+      </section>
+
+      <section class="card help-card">
+        <h2>이렇게 쓰면 됩니다</h2>
+        <ol class="help-list">
+          <li><strong>새 글 쓰기</strong>를 누르고 제목·날짜·분류·태그·요약을 채운 뒤 본문을 씁니다.</li>
+          <li>본문 위 버튼으로 <strong>굵게, 소제목, 목록, 인용</strong>을 넣을 수 있습니다. 마크다운을 몰라도 됩니다.</li>
+          <li><strong>사진 넣기</strong>로 폰이나 PC의 사진을 고르면 본문에 바로 들어갑니다.</li>
+          <li><strong>저장</strong>을 누르면 블로그에 올라가고, 약 1분 뒤 새 글이 보입니다.</li>
+        </ol>
+        <p class="hint">글을 지우면 되돌릴 수 없습니다. 지우기 전에 한 번 더 확인해 주세요.</p>
+      </section>
+    </section>
+
+    <!-- ── 글 편집 ─────────────────────────────────────── -->
+    <section class="view" id="view-editor" hidden>
+      <div class="editor-bar">
+        <button class="btn btn-quiet" id="back-btn" type="button">← 목록</button>
+        <span class="editor-what" id="editor-what">새 글</span>
+        <div class="row-actions">
+          <button class="btn btn-primary" id="save-btn" type="button">저장</button>
+        </div>
+      </div>
+
+      <p class="page-note" id="page-note" hidden>소개 페이지는 HTML로 되어 있습니다. 글자를 고치거나 문단을 더할 때는 <strong>미리보기</strong>로 확인하며 저장해 주세요.</p>
+
+      <div class="card meta-card">
+        <div class="field">
+          <label for="f-title">제목</label>
+          <input id="f-title" type="text" class="input-title" placeholder="예: 판소리 장단 다섯 가지, 이렇게 들으면 쉬워요">
+        </div>
+
+        <div class="field-grid">
+          <div class="field" id="field-date">
+            <label for="f-date">날짜</label>
+            <input id="f-date" type="datetime-local">
+          </div>
+          <div class="field" id="field-category">
+            <label for="f-category">분류</label>
+            <input id="f-category" type="text" list="category-options" placeholder="국악 기초">
+            <datalist id="category-options">
+              <option value="국악 기초"></option>
+              <option value="판소리"></option>
+              <option value="우리들의 무대"></option>
+            </datalist>
+          </div>
+        </div>
+
+        <div class="field" id="field-tags">
+          <label for="f-tags">태그</label>
+          <input id="f-tags" type="text" placeholder="판소리, 장단, 장구">
+          <p class="hint">쉼표로 나눠 적습니다. 검색에 쓰입니다.</p>
+        </div>
+
+        <div class="field">
+          <label for="f-desc">요약</label>
+          <textarea id="f-desc" rows="2" placeholder="이 글이 무엇을 알려 주는지 한두 문장으로"></textarea>
+          <p class="hint">목록과 검색 결과에 보입니다.</p>
+        </div>
+
+        <div class="field" id="field-path" hidden>
+          <label for="f-path">주소</label>
+          <div class="slug-row">
+            <span class="slug-prefix" id="slug-prefix">/</span>
+            <input id="f-path" type="text" placeholder="예: pansori-jangdan">
+          </div>
+          <p class="hint">영문·숫자·붙임표로 짧게. 비워 두면 제목에서 자동으로 만듭니다.</p>
+        </div>
+      </div>
+
+      <div class="editor-wrap">
+        <div class="editor-toolbar">
+          <span class="editor-label">본문</span>
+          <div class="row-actions">
+            <button class="btn btn-small" id="photo-btn" type="button">사진 넣기</button>
+            <input id="photo-input" type="file" accept="image/*" multiple hidden>
+          </div>
+        </div>
+        <div id="editor"></div>
+        <textarea id="fallback-editor" hidden rows="22" spellcheck="false"></textarea>
+        <p class="hint">기존 글의 팁 상자·그림 같은 서식은 건드리지 않습니다. <strong>미리보기</strong> 탭에서 블로그에 보일 모습을 확인할 수 있습니다.</p>
+      </div>
+
+      <div class="save-result" id="save-result" hidden>
+        <p><strong>저장 완료! 약 1분 뒤 블로그에 반영됩니다.</strong></p>
+        <div class="row-actions">
+          <a class="btn btn-primary" id="save-link" href="#" target="_blank" rel="noopener">글 보기</a>
+          <button class="btn btn-quiet" id="save-again" type="button">계속 고치기</button>
+        </div>
+      </div>
+
+      <div class="save-bar">
+        <button class="btn btn-quiet" id="cancel-btn" type="button">취소</button>
+        <button class="btn btn-primary btn-wide" id="save-btn-2" type="button">저장</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast-area" id="toast-area" aria-live="polite"></div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h2 id="modal-title">확인</h2>
+      <p id="modal-text"></p>
+      <div class="row-actions modal-actions">
+        <button class="btn btn-quiet" id="modal-cancel" type="button">취소</button>
+        <button class="btn btn-danger" id="modal-ok" type="button">지우기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://uicdn.toast.com/editor/3.2.3/toastui-editor-all.min.js" defer></script>
+<script src="https://uicdn.toast.com/editor/3.2.3/i18n/ko-kr.js" defer></script>
+<script src="{{ '/assets/js/admin.js' | relative_url }}" defer></script>
