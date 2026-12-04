@@ -939,6 +939,9 @@
       $('save-link').href = url;
       $('save-link').textContent = isPage ? '소개 페이지 보기' : '글 보기';
       $('save-result').hidden = false;
+      window.setTimeout(function () {
+        $('save-result').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 80);
 
       toast(isPage
         ? '저장했습니다. 약 1분 뒤 소개 페이지에 반영됩니다.'
