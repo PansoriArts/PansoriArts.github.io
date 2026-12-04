@@ -11,7 +11,7 @@
   <circle cx="120" cy="168" r="76" fill="#fffdf8" stroke="#e0d0ab" stroke-width="2"/>
   <text x="120" y="200" text-anchor="middle" font-size="96" fill="#2b2622" class="hanja">樂</text>
 
-  <text x="120" y="266" text-anchor="middle" font-size="13" fill="#8b8175">‘풍류 악(樂)’</text>
+  <text x="120" y="266" text-anchor="middle" font-size="13" fill="#8b8175">‘음악 악(樂)’</text>
 
   <g>
     <line x1="222" y1="104" x2="700" y2="104" stroke="#e6dcc9"/>

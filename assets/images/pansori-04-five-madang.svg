@@ -21,7 +21,7 @@
   <circle cx="291" cy="114" r="11" fill="#2f5d7c"/>
   <text x="291" y="118.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fffdf8">2</text>
   <text x="311" y="120" font-size="16" font-weight="700" fill="#2b2622">심청가</text>
-  <text x="285" y="146" font-size="11" fill="#a99c88">무대: 인당수라는 먼 바다</text>
+  <text x="285" y="146" font-size="11" fill="#a99c88">무대: 인당수라는 깊은 바다</text>
   <text x="285" y="170" font-size="11.5" fill="#3a342e">아버지 눈을 뜨게 하려고</text>
   <text x="285" y="188" font-size="11.5" fill="#3a342e">바다에 몸을 던진 효녀</text>
 
@@ -31,7 +31,7 @@
   <text x="530" y="118.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fffdf8">3</text>
   <text x="550" y="120" font-size="16" font-weight="700" fill="#2b2622">흥보가</text>
   <text x="524" y="146" font-size="11" fill="#a99c88">다른 이름: 박타령</text>
-  <text x="524" y="170" font-size="11.5" fill="#3a342e">착한 흥부와 욕심 많은 놀부,</text>
+  <text x="524" y="170" font-size="11.5" fill="#3a342e">착한 흥보와 욕심 많은 놀보,</text>
   <text x="524" y="188" font-size="11.5" fill="#3a342e">제비 다리에서 갈린 운명</text>
 
   <!-- 4 수궁가 -->
@@ -52,5 +52,5 @@
   <text x="408" y="302" font-size="11.5" fill="#3a342e">중국 삼국지 적벽대전을</text>
   <text x="408" y="320" font-size="11.5" fill="#3a342e">우리 식으로 풀어낸 이야기</text>
 
-  <text x="34" y="382" font-size="12.5" fill="#8b8175">다섯 마당 모두 국가무형문화재로 지정되어 있어요. 2003년에는 유네스코에도 올랐고요.</text>
+  <text x="34" y="382" font-size="12.5" fill="#8b8175">판소리 다섯 마당은 모두 국가무형유산으로 지정되어 있어요. 2003년에는 유네스코에도 올랐고요.</text>
 </svg>
