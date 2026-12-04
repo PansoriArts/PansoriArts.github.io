@@ -56,8 +56,10 @@ description: "진양조부터 휘모리까지 판소리 장단 다섯 가지 차
 
 비유하자면 장단은 **음악의 걸음걸이**입니다. 천천히 걷는 걸음, 서두르는 걸음, 콩콩 뛰는 걸음이 사람마다 다르듯, 국악도 장단에 따라 표정이 완전히 달라집니다.
 
-<figure>
-  <img src="{{ '/assets/images/gugak-02-jangdan.svg' | relative_url }}" alt="진양조, 중모리, 중중모리, 자진모리, 휘모리 다섯 장단을 느린 것부터 빠른 것까지 막대 길이로 비교한 도해">
+<figure class="diagram">
+  <div class="diagram-scroll">
+    <img src="{{ '/assets/images/gugak-02-jangdan.svg' | relative_url }}" alt="진양조, 중모리, 중중모리, 자진모리, 휘모리 다섯 장단을 느린 것부터 빠른 것까지 막대 길이로 비교한 도해">
+  </div>
   <figcaption>막대가 길수록 한 장단이 길어요. 가장 느린 진양조에서 휘모리까지 다섯 가지.</figcaption>
 </figure>
 

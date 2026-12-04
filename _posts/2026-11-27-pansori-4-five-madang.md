@@ -21,8 +21,10 @@ description: "춘향가·심청가·흥보가·수궁가·적벽가, 판소리 �
 
 ‘마당’은 여기서 **하나의 완성된 이야기**를 뜻해요.
 
-<figure>
-  <img src="{{ '/assets/images/pansori-04-five-madang.svg' | relative_url }}" alt="춘향가, 심청가, 흥보가, 수궁가, 적벽가 다섯 마당의 무대와 한 줄 줄거리를 카드로 정리한 도해">
+<figure class="diagram">
+  <div class="diagram-scroll">
+    <img src="{{ '/assets/images/pansori-04-five-madang.svg' | relative_url }}" alt="춘향가, 심청가, 흥보가, 수궁가, 적벽가 다섯 마당의 무대와 한 줄 줄거리를 카드로 정리한 도해">
+  </div>
   <figcaption>춘·심·흥·수·적, 이 다섯만 기억해 두세요.</figcaption>
 </figure>
 
@@ -80,8 +82,10 @@ description: "춘향가·심청가·흥보가·수궁가·적벽가, 판소리 �
 
 판소리는 우리나라만의 음악이지만, 그 가치를 세계도 알고 있습니다. **2003년**, 유네스코(UNESCO)가 판소리를 **인류무형문화유산**으로 지정했어요.
 
-<figure>
-  <img src="{{ '/assets/images/pansori-04-unesco.svg' | relative_url }}" alt="2001년 종묘제례악, 2003년 판소리, 2009년 강강술래, 2012년 아리랑, 2013년 김장 문화를 연표로 나타낸 도해">
+<figure class="diagram">
+  <div class="diagram-scroll">
+    <img src="{{ '/assets/images/pansori-04-unesco.svg' | relative_url }}" alt="2001년 종묘제례악, 2003년 판소리, 2009년 강강술래, 2012년 아리랑, 2013년 김장 문화를 연표로 나타낸 도해">
+  </div>
   <figcaption>2003년 칸만 빨갛게 표시해 봤어요.</figcaption>
 </figure>
 

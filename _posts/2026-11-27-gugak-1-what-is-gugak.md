@@ -29,8 +29,10 @@ description: "국악 뜻부터 정악과 민속악 차이까지, 초등학생도
 참고로 ‘樂’ 자는 읽는 법이 여러 가지예요. 음악을 뜻할 때는 **악**(음악), ‘즐겁다’일 때는 **락**(쾌락), ‘좋아하다’일 때는 **요**(요산요수 — 산을 좋아하고 물을 좋아한다)로 읽습니다.
 </div>
 
-<figure>
-  <img src="{{ '/assets/images/gugak-01-hanja.svg' | relative_url }}" alt="한자 樂을 악, 락, 요 세 가지로 읽는 방법과 예시 단어를 정리한 도해">
+<figure class="diagram">
+  <div class="diagram-scroll">
+    <img src="{{ '/assets/images/gugak-01-hanja.svg' | relative_url }}" alt="한자 樂을 악, 락, 요 세 가지로 읽는 방법과 예시 단어를 정리한 도해">
+  </div>
   <figcaption>한 글자에 읽는 법이 셋이라니, 조금 억울하죠?</figcaption>
 </figure>
 
@@ -64,8 +66,10 @@ description: "국악 뜻부터 정악과 민속악 차이까지, 초등학생도
 **민속악(民俗樂)** — ‘백성 민(民)’, ‘풍속 속(俗)’. **"백성들의 음악"**입니다. 마당이나 장터처럼 사람들이 모인 곳에서 살아가는 이야기를 담아 불렀지요. 흥이 앞서고 리듬이 살아 있습니다.
 </div>
 
-<figure>
-  <img src="{{ '/assets/images/gugak-01-jeongak.svg' | relative_url }}" alt="정악과 민속악을 누가, 어디서, 어떤 느낌으로 연주했는지 나란히 비교한 도해">
+<figure class="diagram">
+  <div class="diagram-scroll">
+    <img src="{{ '/assets/images/gugak-01-jeongak.svg' | relative_url }}" alt="정악과 민속악을 누가, 어디서, 어떤 느낌으로 연주했는지 나란히 비교한 도해">
+  </div>
   <figcaption style="text-align:left">둘을 나란히 놓고 보면 차이가 확실해집니다</figcaption>
 </figure>
 

@@ -16,8 +16,10 @@ description: "판소리 유파 뜻과 동편제·서편제·중고제가 섬진�
 
 큰 줄기는 셋이에요. 그리고 이 셋은 **섬진강을 기준으로** 갈립니다.
 
-<figure>
-  <img src="{{ '/assets/images/pansori-05-yupa.svg' | relative_url }}" alt="섬진강 동쪽의 동편제, 서쪽의 서편제, 충청·경기 쪽의 중고제를 지도처럼 나타낸 도해">
+<figure class="diagram">
+  <div class="diagram-scroll">
+    <img src="{{ '/assets/images/pansori-05-yupa.svg' | relative_url }}" alt="섬진강 동쪽의 동편제, 서쪽의 서편제, 충청·경기 쪽의 중고제를 지도처럼 나타낸 도해">
+  </div>
   <figcaption>섬진강 하나를 사이에 두고 소리가 갈렸어요.</figcaption>
 </figure>
 

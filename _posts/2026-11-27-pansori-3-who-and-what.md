@@ -56,8 +56,10 @@ description: "판소리 뜻부터 소리꾼과 고수의 역할, 관객이 외�
 
 판소리는 노래만으로 이루어지지 않습니다. 세 가지가 번갈아 나와요.
 
-<figure>
-  <img src="{{ '/assets/images/pansori-03-three-parts.svg' | relative_url }}" alt="판소리의 세 가지 재료인 창, 아니리, 발림을 각각 노래, 말, 몸짓으로 설명한 도해">
+<figure class="diagram">
+  <div class="diagram-scroll">
+    <img src="{{ '/assets/images/pansori-03-three-parts.svg' | relative_url }}" alt="판소리의 세 가지 재료인 창, 아니리, 발림을 각각 노래, 말, 몸짓으로 설명한 도해">
+  </div>
   <figcaption>노래하고, 말하고, 몸으로 보여 주고 — 한 사람이 셋을 다 합니다.</figcaption>
 </figure>
 
@@ -77,8 +79,10 @@ description: "판소리 뜻부터 소리꾼과 고수의 역할, 관객이 외�
 
 이런 **음에 붙는 표정**을 **시김새**라고 합니다.
 
-<figure>
-  <img src="{{ '/assets/images/pansori-03-sigimsae.svg' | relative_url }}" alt="떠는음은 소리 높이가 일렁이는 곡선, 꺾는음은 높은 소리에서 아래로 뚝 떨어지는 곡선으로 나타낸 도해">
+<figure class="diagram">
+  <div class="diagram-scroll">
+    <img src="{{ '/assets/images/pansori-03-sigimsae.svg' | relative_url }}" alt="떠는음은 소리 높이가 일렁이는 곡선, 꺾는음은 높은 소리에서 아래로 뚝 떨어지는 곡선으로 나타낸 도해">
+  </div>
   <figcaption>떠는음은 일렁이고, 꺾는음은 뚝 떨어져요.</figcaption>
 </figure>
 
