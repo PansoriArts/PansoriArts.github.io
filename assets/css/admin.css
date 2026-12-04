@@ -420,6 +420,20 @@
   min-height: 320px;
 }
 
+/* 편집기 안에서는 사이트의 상자 이름표(쉬운 풀이·예를 들면)를 감춘다 */
+.editor-wrap .toastui-editor-contents .tip::before,
+.editor-wrap .toastui-editor-contents .example::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* 토큰 안내 창 */
+#token-modal .modal-box { width: min(100%, 470px); }
+#token-modal .modal-box p { margin-bottom: 10px; }
+#token-modal .token-form { margin: 14px 0 10px; }
+#token-modal .hint a { color: var(--red-deep); text-decoration: underline; }
+#token-modal .modal-actions { justify-content: flex-end; }
+
 /* ── 저장 결과 ──────────────────────────────────────── */
 .save-result {
   display: flex;

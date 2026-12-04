@@ -878,10 +878,8 @@
     var body = currentBody();
     if (!body.replace(/\s+/g, '')) { toast('본문을 넣어 주세요.', 'error'); return; }
     if (!state.token) {
-      toast('저장하려면 GitHub 토큰이 필요합니다. 목록 위쪽 안내를 보고 넣어 주세요.', 'error');
-      showView('list');
-      $('token-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      $('token-input').focus();
+      toast('저장하려면 GitHub 토큰이 필요합니다.', 'error');
+      promptToken(function () { save(); });
       return;
     }
 
@@ -963,7 +961,7 @@
   function doDelete(post) {
     if (!state.token) {
       toast('글을 지우려면 GitHub 토큰이 필요합니다.', 'error');
-      $('token-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      promptToken(function () { doDelete(post); });
       return;
     }
     api('/contents/' + encodePath(post.path), {
@@ -1070,6 +1068,47 @@
     modalCallback = null;
   }
 
+  // 토큰이 없을 때: 작업을 잃지 않도록 그 자리에서 토큰을 받고 이어서 진행
+  var tokenModalAfter = null;
+
+  function promptToken(cb) {
+    tokenModalAfter = cb || null;
+    $('token-modal').hidden = false;
+    $('token-modal-input').value = '';
+    $('token-modal-input').focus();
+  }
+
+  function closeTokenModal() {
+    $('token-modal').hidden = true;
+    tokenModalAfter = null;
+  }
+
+  function submitModalToken(ev) {
+    if (ev) ev.preventDefault();
+    var input = $('token-modal-input');
+    var t = (input.value || '').trim();
+    if (!t) { toast('토큰을 붙여넣어 주세요.', 'error'); input.focus(); return; }
+    var prev = state.token;
+    state.token = t;
+    input.disabled = true;
+    api('').then(function () {
+      setToken(t);
+      renderToken();
+      $('token-modal').hidden = true;
+      input.value = '';
+      toast('토큰을 저장했습니다.');
+      var cb = tokenModalAfter;
+      tokenModalAfter = null;
+      loadPosts();
+      if (cb) cb();
+    }).catch(function (err) {
+      state.token = prev;
+      toast(apiErrorText(err), 'error');
+    }).then(function () {
+      input.disabled = false;
+    });
+  }
+
   // ── 시작 ──────────────────────────────────────────────
   function bind() {
     on($('token-form'), 'submit', submitToken);
@@ -1096,6 +1135,11 @@
     on($('photo-input'), 'change', onPhotoPicked);
     on($('f-date'), 'change', updateSlugPrefix);
     on($('modal-cancel'), 'click', closeModal);
+    on($('token-modal-form'), 'submit', submitModalToken);
+    on($('token-modal-cancel'), 'click', closeTokenModal);
+    on($('token-modal'), 'click', function (ev) {
+      if (ev.target === $('token-modal')) closeTokenModal();
+    });
     on($('modal-ok'), 'click', function () {
       var cb = modalCallback;
       closeModal();
@@ -1105,7 +1149,10 @@
       if (ev.target === $('modal')) closeModal();
     });
     document.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape' && !$('modal').hidden) { closeModal(); return; }
+      if (ev.key === 'Escape') {
+        if (!$('token-modal').hidden) { closeTokenModal(); return; }
+        if (!$('modal').hidden) { closeModal(); return; }
+      }
       if ((ev.metaKey || ev.ctrlKey) && (ev.key === 's' || ev.key === 'S')) {
         if (!$('view-editor').hidden) { ev.preventDefault(); save(); }
       }
