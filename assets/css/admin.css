@@ -433,6 +433,7 @@
   padding: 16px 20px;
   margin-bottom: 18px;
 }
+.save-result[hidden] { display: none; }
 .save-result p { margin: 0; color: var(--green); font-size: 15px; }
 
 .save-bar {
