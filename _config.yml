@@ -56,8 +56,10 @@ defaults:
 nav:
   - title: "홈"
     url: "/"
-  - title: "국악 이야기"
+  - title: "국악이야기"
     url: "/posts/"
+  - title: "잼난 국악수업"
+    url: "/class/"
   - title: "채보 도우미"
     url: "/chaebo/"
   - title: "판소리아르츠"
@@ -65,6 +67,10 @@ nav:
 
 # ── 분류 이름 ──────────────────────────────────────────
 categories:
+  - name: "국악이야기"
+    slug: "gugak"
+  - name: "잼난 국악수업"
+    slug: "class"
   - name: "국악 기초"
     slug: "basics"
   - name: "판소리"

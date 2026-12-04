@@ -10,7 +10,29 @@ layout: default
     {%- endif %}
   </header>
 
-  {%- assign by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+  {%- assign intro = content | strip -%}
+  {%- if intro != "" %}
+  <div class="page-body archive-intro">
+    {{ content }}
+  </div>
+  {%- endif %}
+
+  {%- assign board_posts = "" | split: "" -%}
+  {%- for post in site.posts -%}
+    {%- if page.board -%}
+      {%- if post.categories contains page.board -%}
+        {%- assign board_posts = board_posts | push: post -%}
+      {%- endif -%}
+    {%- elsif page.exclude_board -%}
+      {%- unless post.categories contains page.exclude_board -%}
+        {%- assign board_posts = board_posts | push: post -%}
+      {%- endunless -%}
+    {%- else -%}
+      {%- assign board_posts = board_posts | push: post -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- assign by_year = board_posts | group_by_exp: "post", "post.date | date: '%Y'" %}
   {%- for year in by_year %}
   <section class="section archive-year">
     <h2 class="archive-year-title">{{ year.name }}년 <span class="archive-count">{{ year.items.size }}편</span></h2>
@@ -28,7 +50,7 @@ layout: default
   </section>
   {%- endfor %}
 
-  {%- if site.posts.size == 0 %}
+  {%- if board_posts.size == 0 %}
   <p>아직 올린 글이 없습니다.</p>
   {%- endif %}
 </div>
