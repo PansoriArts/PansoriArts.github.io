@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-label="섬진강을 기준으로 동편제, 서편제, 중고제가 갈리는 판소리 유파 도해">
+  <style>
+    text { font-family: Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  </style>
+
+  <rect width="760" height="440" rx="16" fill="#fffdf8" stroke="#e6dcc9"/>
+  <text x="34" y="46" font-size="19" font-weight="700" fill="#2b2622">판소리 유파 — 섬진강을 사이에 두고 갈렸어요</text>
+  <text x="34" y="70" font-size="12.5" fill="#8b8175">같은 가락을 이어받아 부르는 사람들의 갈래를 ‘유파(流派)’라고 해요.</text>
+
+  <rect x="30" y="86" width="700" height="300" rx="12" fill="#faf6ec" stroke="#f0e9dc"/>
+
+  <!-- 중고제 -->
+  <rect x="44" y="100" width="672" height="54" rx="10" fill="#f1efe9" stroke="#e2ded3"/>
+  <text x="62" y="124" font-size="15.5" font-weight="700" fill="#4a463f">중고제(中高制)</text>
+  <text x="62" y="144" font-size="11.5" fill="#7b756b">충청도·경기도 쪽 · 지금은 전승이 거의 끊긴 것으로 알려져 있어요</text>
+
+  <!-- 섬진강 -->
+  <path d="M340 158 C344 200 336 250 330 300 C326 340 324 366 322 382" fill="none" stroke="#cfe0e8" stroke-width="14" stroke-linecap="round"/>
+  <path d="M340 158 C344 200 336 250 330 300 C326 340 324 366 322 382" fill="none" stroke="#9dbccd" stroke-width="4" stroke-linecap="round"/>
+  <text x="331" y="176" text-anchor="middle" font-size="10.5" fill="#5f879b" letter-spacing=".06em">섬진강</text>
+
+  <!-- 서편제 (섬진강 서쪽) -->
+  <rect x="44" y="188" width="250" height="186" rx="10" fill="#eef4f8" stroke="#cddee9"/>
+  <text x="62" y="216" font-size="16" font-weight="700" fill="#2f5d7c">서편제</text>
+  <text x="62" y="236" font-size="12" fill="#25455c">서쪽 · 보성·광주 쪽</text>
+  <text x="62" y="260" font-size="11.5" fill="#3a342e">부드럽고 애절해요.</text>
+  <text x="62" y="278" font-size="11.5" fill="#3a342e">기교와 시김새가 발달했죠.</text>
+  <circle cx="70" cy="312" r="3.5" fill="#2f5d7c"/>
+  <text x="82" y="316" font-size="11" fill="#5d564d">광주</text>
+  <circle cx="70" cy="338" r="3.5" fill="#2f5d7c"/>
+  <text x="82" y="342" font-size="11" fill="#5d564d">보성</text>
+
+  <!-- 동편제 (섬진강 동쪽) -->
+  <rect x="368" y="188" width="348" height="186" rx="10" fill="#f7e9e4" stroke="#eed6cd"/>
+  <text x="386" y="216" font-size="16" font-weight="700" fill="#b23a2f">동편제</text>
+  <text x="386" y="236" font-size="12" fill="#8f2c23">동쪽 · 운봉·구례·남원 쪽</text>
+  <text x="386" y="260" font-size="11.5" fill="#3a342e">우렁차고 웅장해요.</text>
+  <text x="386" y="278" font-size="11.5" fill="#3a342e">힘을 쓰는 맛이 있어요.</text>
+  <circle cx="394" cy="312" r="3.5" fill="#b23a2f"/>
+  <text x="406" y="316" font-size="11" fill="#5d564d">남원</text>
+  <circle cx="394" cy="338" r="3.5" fill="#b23a2f"/>
+  <text x="406" y="342" font-size="11" fill="#5d564d">구례</text>
+  <circle cx="394" cy="364" r="3.5" fill="#b23a2f"/>
+  <text x="406" y="368" font-size="11" fill="#5d564d">운봉</text>
+
+  <text x="34" y="418" font-size="12.5" fill="#8b8175">같은 「춘향가」도 동편제로 부르면 우람하고, 서편제로 부르면 애절해요.</text>
+</svg>

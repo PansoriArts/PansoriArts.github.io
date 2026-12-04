@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" role="img" aria-label="판소리가 2003년 유네스코 인류무형문화유산이 된 것과 우리나라 다른 무형유산의 지정 연도를 나타낸 연표">
+  <style>
+    text { font-family: Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  </style>
+
+  <rect width="760" height="290" rx="16" fill="#fffdf8" stroke="#e6dcc9"/>
+  <text x="34" y="46" font-size="18.5" font-weight="700" fill="#2b2622">판소리는 2003년, 유네스코가 알아봤어요</text>
+  <text x="34" y="70" font-size="12.5" fill="#8b8175">우리나라 무형유산이 세계 목록에 오른 순서예요.</text>
+
+  <line x1="60" y1="150" x2="706" y2="150" stroke="#d8cbb2" stroke-width="2"/>
+
+  <!-- 2001 -->
+  <text x="90" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#5d564d">2001</text>
+  <circle cx="90" cy="150" r="5" fill="#8b8175"/>
+  <text x="90" y="178" text-anchor="middle" font-size="11" fill="#5d564d">종묘제례 및</text>
+  <text x="90" y="194" text-anchor="middle" font-size="11" fill="#5d564d">종묘제례악</text>
+
+  <!-- 2003 판소리 (강조) -->
+  <rect x="206" y="96" width="68" height="26" rx="13" fill="#b23a2f"/>
+  <text x="240" y="114" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fffdf8">2003</text>
+  <circle cx="240" cy="150" r="9" fill="#b23a2f"/>
+  <circle cx="240" cy="150" r="3.5" fill="#fffdf8"/>
+  <text x="240" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b23a2f">판소리</text>
+  <text x="240" y="199" text-anchor="middle" font-size="10.5" fill="#8f2c23">인류무형문화유산</text>
+
+  <!-- 2009 -->
+  <text x="390" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#5d564d">2009</text>
+  <circle cx="390" cy="150" r="5" fill="#8b8175"/>
+  <text x="390" y="178" text-anchor="middle" font-size="11" fill="#5d564d">강강술래</text>
+
+  <!-- 2012 -->
+  <text x="540" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#5d564d">2012</text>
+  <circle cx="540" cy="150" r="5" fill="#8b8175"/>
+  <text x="540" y="178" text-anchor="middle" font-size="11" fill="#5d564d">아리랑</text>
+
+  <!-- 2013 -->
+  <text x="676" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#5d564d">2013</text>
+  <circle cx="676" cy="150" r="5" fill="#8b8175"/>
+  <text x="676" y="178" text-anchor="middle" font-size="11" fill="#5d564d">김장 문화</text>
+
+  <text x="34" y="248" font-size="12" fill="#a99c88">2003년 당시 제도 이름은 ‘인류구전 및 무형유산 걸작’이었고, 지금은 ‘인류무형문화유산 대표목록’이라고 불러요.</text>
+</svg>

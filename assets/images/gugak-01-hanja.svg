@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-label="한자 樂을 악, 락, 요 세 가지로 읽는 방법을 정리한 도해">
+  <style>
+    text { font-family: Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+    .hanja { font-family: "Gowun Batang", "Nanum Myeongjo", "Noto Serif KR", serif; }
+  </style>
+
+  <rect width="760" height="300" rx="16" fill="#f8f0dc" stroke="#ecdfc2"/>
+
+  <text x="36" y="46" font-size="13" fill="#a9801f" letter-spacing=".1em">한자 하나, 읽는 법 셋</text>
+
+  <circle cx="120" cy="168" r="76" fill="#fffdf8" stroke="#e0d0ab" stroke-width="2"/>
+  <text x="120" y="200" text-anchor="middle" font-size="96" fill="#2b2622" class="hanja">樂</text>
+
+  <text x="120" y="266" text-anchor="middle" font-size="13" fill="#8b8175">‘풍류 악(樂)’</text>
+
+  <g>
+    <line x1="222" y1="104" x2="700" y2="104" stroke="#e6dcc9"/>
+    <text x="222" y="96" font-size="19" font-weight="700" fill="#2f5d7c">악</text>
+    <text x="258" y="96" font-size="13.5" fill="#5d564d">음악을 뜻할 때 — 국악, 음악, 악기</text>
+
+    <line x1="222" y1="164" x2="700" y2="164" stroke="#e6dcc9"/>
+    <text x="222" y="156" font-size="19" font-weight="700" fill="#b23a2f">락</text>
+    <text x="258" y="156" font-size="13.5" fill="#5d564d">즐겁다는 뜻일 때 — 쾌락, 오락, 낙(樂)</text>
+
+    <line x1="222" y1="224" x2="700" y2="224" stroke="#e6dcc9"/>
+    <text x="222" y="216" font-size="19" font-weight="700" fill="#3f6b4f">요</text>
+    <text x="258" y="216" font-size="13.5" fill="#5d564d">좋아한다는 뜻일 때 — 요산요수(樂山樂水)</text>
+  </g>
+
+  <text x="222" y="266" font-size="12.5" fill="#a99c88">요산요수 = 산을 좋아하고 물을 좋아한다</text>
+</svg>

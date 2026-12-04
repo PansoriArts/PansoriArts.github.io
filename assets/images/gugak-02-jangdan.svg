@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img" aria-label="판소리 장단 진양조, 중모리, 중중모리, 자진모리, 휘모리를 느린 것부터 빠른 것까지 늘어놓은 도해">
+  <style>
+    text { font-family: Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  </style>
+
+  <rect width="760" height="480" rx="16" fill="#fffdf8" stroke="#e6dcc9"/>
+
+  <text x="34" y="48" font-size="20" font-weight="700" fill="#2b2622">판소리 장단 다섯 가지 — 느림에서 빠름까지</text>
+  <text x="34" y="74" font-size="12.5" fill="#8b8175">막대가 길수록 한 장단이 길어요. 점은 박을 세는 자리예요.</text>
+
+  <!-- 느림 → 빠름 -->
+  <line x1="180" y1="100" x2="560" y2="100" stroke="#d8cbb2" stroke-width="2"/>
+  <path d="M560 100 l-10 -5 v10 z" fill="#d8cbb2"/>
+  <text x="180" y="94" font-size="11.5" fill="#a99c88" letter-spacing=".08em">느림</text>
+  <text x="530" y="94" font-size="11.5" fill="#a99c88" letter-spacing=".08em">빠름</text>
+
+  <!-- 진양조 -->
+  <text x="34" y="146" font-size="16" font-weight="700" fill="#2b2622">진양조</text>
+  <text x="34" y="164" font-size="11.5" fill="#8b8175">24박 · 가장 느리고 깊어요</text>
+  <rect x="180" y="136" width="400" height="18" rx="9" fill="#e8eff4"/>
+  <rect x="180" y="136" width="400" height="18" rx="9" fill="none" stroke="#cddee9"/>
+  <g fill="#2f5d7c">
+    <circle cx="204" cy="145" r="3.2"/><circle cx="252" cy="145" r="3.2"/><circle cx="300" cy="145" r="3.2"/>
+    <circle cx="348" cy="145" r="3.2"/><circle cx="396" cy="145" r="3.2"/><circle cx="444" cy="145" r="3.2"/>
+    <circle cx="492" cy="145" r="3.2"/><circle cx="540" cy="145" r="3.2"/>
+  </g>
+
+  <!-- 중모리 -->
+  <text x="34" y="210" font-size="16" font-weight="700" fill="#2b2622">중모리</text>
+  <text x="34" y="228" font-size="11.5" fill="#8b8175">12박 · 담담하게 이야기하듯</text>
+  <rect x="180" y="200" width="300" height="18" rx="9" fill="#e9f0ea"/>
+  <rect x="180" y="200" width="300" height="18" rx="9" fill="none" stroke="#cfe0d3"/>
+  <g fill="#3f6b4f">
+    <circle cx="206" cy="209" r="3.2"/><circle cx="254" cy="209" r="3.2"/><circle cx="302" cy="209" r="3.2"/>
+    <circle cx="350" cy="209" r="3.2"/><circle cx="398" cy="209" r="3.2"/><circle cx="446" cy="209" r="3.2"/>
+  </g>
+
+  <!-- 중중모리 -->
+  <text x="34" y="274" font-size="16" font-weight="700" fill="#2b2622">중중모리</text>
+  <text x="34" y="292" font-size="11.5" fill="#8b8175">12박 · 조금 들뜨고 신나요</text>
+  <rect x="180" y="264" width="240" height="18" rx="9" fill="#f8f0dc"/>
+  <rect x="180" y="264" width="240" height="18" rx="9" fill="none" stroke="#ecdfc2"/>
+  <g fill="#a9801f">
+    <circle cx="200" cy="273" r="3.2"/><circle cx="236" cy="273" r="3.2"/><circle cx="272" cy="273" r="3.2"/>
+    <circle cx="308" cy="273" r="3.2"/><circle cx="344" cy="273" r="3.2"/><circle cx="380" cy="273" r="3.2"/>
+  </g>
+
+  <!-- 자진모리 -->
+  <text x="34" y="338" font-size="16" font-weight="700" fill="#2b2622">자진모리</text>
+  <text x="34" y="356" font-size="11.5" fill="#8b8175">12박 · 뛰는 걸음</text>
+  <rect x="180" y="328" width="180" height="18" rx="9" fill="#f7e9e4"/>
+  <rect x="180" y="328" width="180" height="18" rx="9" fill="none" stroke="#eed6cd"/>
+  <g fill="#b23a2f">
+    <circle cx="196" cy="337" r="3.2"/><circle cx="222" cy="337" r="3.2"/><circle cx="248" cy="337" r="3.2"/>
+    <circle cx="274" cy="337" r="3.2"/><circle cx="300" cy="337" r="3.2"/><circle cx="326" cy="337" r="3.2"/>
+    <circle cx="352" cy="337" r="3.2"/>
+  </g>
+
+  <!-- 휘모리 -->
+  <text x="34" y="402" font-size="16" font-weight="700" fill="#2b2622">휘모리</text>
+  <text x="34" y="420" font-size="11.5" fill="#8b8175">아주 빠름 · 몰아가는 소리</text>
+  <rect x="180" y="392" width="120" height="18" rx="9" fill="#f2dcd8"/>
+  <rect x="180" y="392" width="120" height="18" rx="9" fill="none" stroke="#e3c6c0"/>
+  <g fill="#8f2c23">
+    <circle cx="190" cy="401" r="3"/><circle cx="210" cy="401" r="3"/><circle cx="230" cy="401" r="3"/>
+    <circle cx="250" cy="401" r="3"/><circle cx="270" cy="401" r="3"/><circle cx="290" cy="401" r="3"/>
+  </g>
+
+  <line x1="34" y1="440" x2="726" y2="440" stroke="#f0e9dc"/>
+  <text x="34" y="462" font-size="12.5" fill="#8b8175">이 장단을 실제로 치는 악기가 장구예요 — 왼손은 ‘쿵’, 오른손은 ‘덕’.</text>
+</svg>

@@ -470,6 +470,31 @@ img { max-width: 100%; height: auto; display: block; }
   background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
 }
 
+/* 그림 */
+.post-body figure, .page-body figure {
+  margin: 2.1em 0 2.3em;
+  padding: 0;
+}
+.post-body figure img, .page-body figure img {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 22px -18px rgba(70, 52, 32, .45);
+}
+.post-body figure.tall img, .page-body figure.tall img {
+  max-width: 560px;
+  margin: 0 auto;
+}
+.post-body figcaption, .page-body figcaption {
+  margin-top: 11px;
+  padding: 0 6px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--ink-faint);
+  text-align: center;
+  word-break: keep-all;
+}
+
 /* 표 */
 .post-body table, .page-body table {
   width: 100%;

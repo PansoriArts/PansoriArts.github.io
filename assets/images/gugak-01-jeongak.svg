@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 510" width="760" height="510" role="img" aria-label="정악과 민속악을 누가, 어디서, 어떤 느낌으로 연주했는지 비교한 도해">
+  <style>
+    text { font-family: Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+    .t { fill: #2b2622; }
+    .s { fill: #8b8175; }
+    .lab { fill: #a99c88; font-size: 11.5px; letter-spacing: .08em; }
+    .val { fill: #3a342e; font-size: 14.5px; }
+  </style>
+
+  <rect width="760" height="510" rx="16" fill="#fffdf8" stroke="#e6dcc9"/>
+
+  <text x="34" y="50" class="t" font-size="21" font-weight="700">정악(正樂)과 민속악(民俗樂), 뭐가 다를까?</text>
+  <text x="34" y="76" class="s" font-size="13">가르는 기준은 딱 하나 — 누가, 어디서 연주했는가</text>
+
+  <!-- 왼쪽 카드: 정악 -->
+  <rect x="30" y="98" width="334" height="330" rx="14" fill="#ffffff" stroke="#cddee9"/>
+  <rect x="30" y="98" width="334" height="66" rx="14" fill="#e8eff4"/>
+  <rect x="30" y="134" width="334" height="30" fill="#e8eff4"/>
+  <g stroke="#2f5d7c" stroke-width="2" fill="none" stroke-linejoin="round">
+    <path d="M308 118 l22 12 h-44 z"/>
+    <path d="M314 130 v18 M324 130 v18"/>
+    <path d="M302 148 h52"/>
+  </g>
+  <text x="50" y="126" font-size="21" font-weight="700" fill="#2f5d7c">정악</text>
+  <text x="50" y="150" font-size="12.5" fill="#25455c">‘바른 음악’ — 궁중과 선비의 자리</text>
+
+  <text x="50" y="196" class="lab">누가</text>
+  <text x="50" y="218" class="val">궁중 · 선비</text>
+  <line x1="50" y1="234" x2="344" y2="234" stroke="#f0e9dc"/>
+
+  <text x="50" y="262" class="lab">어디서</text>
+  <text x="50" y="284" class="val">궁궐 · 제사 · 풍류방</text>
+  <line x1="50" y1="300" x2="344" y2="300" stroke="#f0e9dc"/>
+
+  <text x="50" y="328" class="lab">어떤 느낌</text>
+  <text x="50" y="350" class="val">차분하고 장엄해요</text>
+  <line x1="50" y1="366" x2="344" y2="366" stroke="#f0e9dc"/>
+
+  <text x="50" y="394" class="lab">대표하는 음악</text>
+  <text x="50" y="416" class="val">종묘제례악 · 수제천 · 가곡</text>
+
+  <!-- 오른쪽 카드: 민속악 -->
+  <rect x="396" y="98" width="334" height="330" rx="14" fill="#ffffff" stroke="#eed6cd"/>
+  <rect x="396" y="98" width="334" height="66" rx="14" fill="#f7e9e4"/>
+  <rect x="396" y="134" width="334" height="30" fill="#f7e9e4"/>
+  <g stroke="#b23a2f" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M668 118 c14 0 24 8 24 14 s-10 14-24 14 s-24-8-24-14 s10-14 24-14z"/>
+    <path d="M668 132 v-14"/>
+    <path d="M686 126 l12-8 M686 138 l12 8"/>
+  </g>
+  <text x="416" y="126" font-size="21" font-weight="700" fill="#b23a2f">민속악</text>
+  <text x="416" y="150" font-size="12.5" fill="#8f2c23">‘백성들의 음악’ — 마당과 장터의 자리</text>
+
+  <text x="416" y="196" class="lab">누가</text>
+  <text x="416" y="218" class="val">백성 · 서민</text>
+  <line x1="416" y1="234" x2="710" y2="234" stroke="#f0e9dc"/>
+
+  <text x="416" y="262" class="lab">어디서</text>
+  <text x="416" y="284" class="val">마당 · 장터 · 놀이판</text>
+  <line x1="416" y1="300" x2="710" y2="300" stroke="#f0e9dc"/>
+
+  <text x="416" y="328" class="lab">어떤 느낌</text>
+  <text x="416" y="350" class="val">흥겹고 정겨워요</text>
+  <line x1="416" y1="366" x2="710" y2="366" stroke="#f0e9dc"/>
+
+  <text x="416" y="394" class="lab">대표하는 음악</text>
+  <text x="416" y="416" class="val">판소리 · 산조 · 민요 · 풍물</text>
+
+  <text x="34" y="466" class="s" font-size="13">둘은 다른 세계가 아니라, 한 사회 안에서 역할을 나눈 사이예요.</text>
+</svg>
