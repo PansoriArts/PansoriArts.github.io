@@ -595,6 +595,10 @@
     if (state.editor) {
       state.editor.setMarkdown(text, false);
       state.bodyAsSet = state.editor.getMarkdown();
+      try { state.editor.setScrollTop(0); } catch (e) { /* 무시 */ }
+      window.setTimeout(function () {
+        if (state.editor) { try { state.editor.setScrollTop(0); } catch (e) { /* 무시 */ } }
+      }, 80);
     } else {
       var fb = $('fallback-editor');
       fb.value = text;
@@ -775,6 +779,12 @@
   }
 
   // ── 열기 ──────────────────────────────────────────────
+  function focusTitle() {
+    var el = $('f-title');
+    try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+    window.requestAnimationFrame(function () { window.scrollTo(0, 0); });
+  }
+
   function openPost(post) {
     state.editing = { kind: 'post', path: post.path, name: post.name, sha: post.sha, parsed: post.parsed };
     hide($('field-path'));
@@ -787,7 +797,7 @@
     showView('editor');
     ensureEditor();
     fillForm(post);
-    window.requestAnimationFrame(function () { $('f-title').focus(); });
+    focusTitle();
   }
 
   function newPost() {
@@ -811,7 +821,7 @@
     updateSlugPrefix();
     setBody('');
     state.formSnapshot = snapshot();
-    window.requestAnimationFrame(function () { $('f-title').focus(); });
+    focusTitle();
   }
 
   function openPage() {
@@ -831,6 +841,7 @@
     showView('editor');
     ensureEditor();
     fillForm(about);
+    window.scrollTo(0, 0);
   }
 
   function updateSlugPrefix() {
