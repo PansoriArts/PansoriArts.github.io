@@ -37,6 +37,7 @@
 
   var LOCK_KEY = 'pa:comment:last';
   var DEVICE_KEY = 'pa:comment:device';
+  var NICK_KEY = 'pa:comment:nick';
   var cooldownTimer = null;
 
   /* ── 준비 상태 ─────────────────────────────────────────── */
@@ -64,6 +65,17 @@
     } catch (e) {
       return 'no-storage';
     }
+  }
+
+  function readNickname() {
+    try { return window.localStorage.getItem(NICK_KEY) || ''; } catch (e) { return ''; }
+  }
+
+  function writeNickname(name) {
+    try {
+      if (name) window.localStorage.setItem(NICK_KEY, name);
+      else window.localStorage.removeItem(NICK_KEY);
+    } catch (e) { /* noop */ }
   }
 
   function showStatus(text, kind) {
@@ -280,6 +292,7 @@
       if (els.content) els.content.value = '';
       updateCounter();
       writeLock();
+      if (result.comment && result.comment.nickname) writeNickname(result.comment.nickname);
       startCooldown(config.cooldown);
       return true;
     }
@@ -344,6 +357,10 @@
     els.counter.className = 'comment-counter' + (n > config.contentMax ? ' is-over' : '');
   }
 
+  if (els.nickname) {
+    var savedNick = readNickname();
+    if (savedNick && !els.nickname.value) els.nickname.value = savedNick;
+  }
   if (els.content) {
     els.content.addEventListener('input', updateCounter);
     updateCounter();
