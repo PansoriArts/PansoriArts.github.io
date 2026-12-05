@@ -1,0 +1,17 @@
+{%- comment -%}
+  광고 한 칸. _config.yml 의 adsense.client 와 넘겨받은 slot 이 모두 채워져야만 그려집니다.
+  쓰는 법: {% include ad.html slot=site.adsense.slot_top position="top" %}
+{%- endcomment -%}
+{%- assign ad_client = site.adsense.client | default: '' | strip -%}
+{%- assign ad_slot = include.slot | default: '' | strip -%}
+{%- if ad_client != '' and ad_slot != '' -%}
+<aside class="ad-slot ad-slot-{{ include.position | default: 'inline' }}" aria-label="광고">
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="{{ ad_client }}"
+       data-ad-slot="{{ ad_slot }}"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+{%- endif -%}

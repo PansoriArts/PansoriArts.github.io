@@ -77,3 +77,35 @@ categories:
     slug: "pansori"
   - name: "우리들의 무대"
     slug: "stage"
+
+# ── 댓글 (로그인 없는 자체 댓글) ──────────────────────────
+# 댓글은 구글 시트 「판소리아르츠_블로그_댓글」에 쌓입니다.
+#   https://docs.google.com/spreadsheets/d/1YL-wrKRcwP_ZRTpt1e2Sqdxjr_0wJeo5VT9AtKv5wrA/edit
+# Apps Script 를 웹 앱으로 한 번 배포하고, 나온 주소(…/exec)를 api_url 에 넣으면 댓글이 열립니다.
+# api_url 이 비어 있는 동안에는 댓글 자리에 안내 문구만 나오고 오류는 나지 않습니다.
+comments:
+  enabled: true
+  api_url: ""                # 예: "https://script.google.com/macros/s/AKfy…/exec"
+  nick_min: 2
+  nick_max: 16
+  content_min: 2
+  content_max: 500
+  cooldown_seconds: 60
+
+# ── 애드센스 (승인 받은 뒤에만 채우면 됩니다) ──────────────
+# client 가 비어 있으면 광고 스크립트도, 빈 광고 박스도 전혀 나가지 않습니다.
+# ca-pub-… 를 채우는 순간 <head> 스크립트와 글 위·아래 광고 자리가 함께 켜집니다.
+adsense:
+  client: ""                 # 예: "ca-pub-1234567890123456"
+  slot_top: ""               # 글 위 광고 단위 ID (data-ad-slot)
+  slot_bottom: ""            # 글 아래 광고 단위 ID
+  auto_ads: false            # 자동 광고를 함께 쓸 때 true
+
+# ── 검색엔진 소유 확인 (값을 넣으면 메타태그가 자동으로 생깁니다) ──
+verification:
+  google: ""                 # 구글 서치 콘솔 → HTML 태그 방식의 content 값
+  naver: ""                  # 네이버 서치어드바이저 → HTML 태그 방식의 content 값
+
+# ── 공유 미리보기 기본 그림 ───────────────────────────────
+seo:
+  default_image: "/assets/images/gugak-01-courtyard.jpg"

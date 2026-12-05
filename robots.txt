@@ -1,0 +1,9 @@
+# 판소리아르츠 블로그 — 검색엔진 안내
+User-agent: *
+Allow: /
+
+# 글 관리 화면은 검색에 나오지 않게 합니다.
+Disallow: /admin/
+
+# 검색엔진에 알려 줄 지도(사이트맵)입니다. jekyll-sitemap 이 자동으로 만듭니다.
+Sitemap: https://pansoriarts.github.io/sitemap.xml

@@ -1,6 +1,13 @@
 ---
 layout: default
 ---
+{%- assign board = page.categories | first -%}
+{%- assign board_url = '/posts/' -%}
+{%- assign board_name = '국악이야기' -%}
+{%- if board == '잼난 국악수업' -%}
+  {%- assign board_url = '/class/' -%}
+  {%- assign board_name = '잼난 국악수업' -%}
+{%- endif -%}
 <div class="wrap">
   <article class="post">
     <header class="post-header">
@@ -15,9 +22,13 @@ layout: default
       </p>
     </header>
 
+    {% include ad.html slot=site.adsense.slot_top position="top" %}
+
     <div class="post-body">
       {{ content }}
     </div>
+
+    {% include ad.html slot=site.adsense.slot_bottom position="bottom" %}
 
     {%- if page.tags.size > 0 %}
     <div class="tag-row">
@@ -25,6 +36,46 @@ layout: default
       <span class="chip chip-quiet">#{{ tag }}</span>
       {%- endfor %}
     </div>
+    {%- endif %}
+
+    {%- comment -%} 같은 게시판 글부터 3편, 모자라면 최근 글로 채웁니다 ── {%- endcomment -%}
+    {%- assign related = "" | split: "" -%}
+    {%- for p in site.posts -%}
+      {%- if p.url == page.url -%}{%- continue -%}{%- endif -%}
+      {%- if p.categories contains board -%}
+        {%- assign related = related | push: p -%}
+      {%- endif -%}
+      {%- if related.size >= 3 -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+    {%- if related.size < 3 -%}
+      {%- for p in site.posts -%}
+        {%- if p.url == page.url -%}{%- continue -%}{%- endif -%}
+        {%- if related contains p -%}{%- continue -%}{%- endif -%}
+        {%- assign related = related | push: p -%}
+        {%- if related.size >= 3 -%}{%- break -%}{%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+
+    {%- if related.size > 0 %}
+    <section class="read-next" aria-labelledby="read-next-title">
+      <div class="read-next-head">
+        <h2 class="read-next-title" id="read-next-title">이어서 읽어 보세요</h2>
+        <a class="read-next-more" href="{{ board_url | relative_url }}">{{ board_name }} 전체 글 →</a>
+      </div>
+      <ul class="read-next-list">
+        {%- for p in related limit: 3 %}
+        <li class="read-next-item">
+          <a href="{{ p.url | relative_url }}">
+            <span class="read-next-meta">{{ p.date | date: "%Y년 %-m월 %-d일" }}{% if p.categories.size > 0 %} · {{ p.categories | first }}{% endif %}</span>
+            <span class="read-next-name">{{ p.title }}</span>
+            {%- if p.description %}
+            <span class="read-next-desc">{{ p.description | truncate: 90 }}</span>
+            {%- endif %}
+          </a>
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
     {%- endif %}
 
     <nav class="post-nav" aria-label="다른 글">
@@ -47,5 +98,7 @@ layout: default
       <p>김해에서 유아반·초등반·성인반·시니어반을 운영하고 있습니다. 초등학생들로 이루어진 <strong>판소리아르츠 예술단</strong>도 무대를 만들어 가고 있어요.</p>
       <a class="button button-small" href="{{ '/about/' | relative_url }}">판소리아르츠 소개 보기</a>
     </aside>
+
+    {% include comments.html %}
   </article>
 </div>

@@ -51,9 +51,55 @@ description: "목록과 검색 결과에 보일 한두 줄 소개"
 | `posts.md` | 전체 글 목록 |
 | `_posts/` | 블로그 글 |
 | `_layouts/` | 화면 틀(기본·홈·글·페이지·목록) |
-| `assets/css/style.css` | 디자인(색·글꼴·상자) |
+| `assets/css/style.css` | 디자인(색·글꼴·상자·댓글) |
+| `_includes/comments.html` | 글·페이지 아래 댓글 영역 |
+| `assets/js/comments.js` | 댓글 화면 동작(글자수·쿨다운·XSS 방지) |
+| `_includes/ad.html` | 광고 한 칸(설정이 비어 있으면 아무것도 안 나옴) |
+| `privacy.md` | 개인정보처리방침 |
+| `robots.txt` / `sitemap.xml` | 검색엔진 안내(사이트맵은 jekyll-sitemap 이 자동 생성) |
+| `ads.txt` | 애드센스 승인 뒤 채우는 파일 |
 
 ## 배포 상태 확인
 
 - <https://github.com/PansoriArts/PansoriArts.github.io/actions> 또는 저장소 **Settings → Pages**
 - 배포 설정: `Deploy from a branch` → `main` / `/ (root)`
+
+## 댓글 (로그인 없이)
+
+댓글은 구글 시트에 쌓이고, Apps Script 웹 앱이 읽고 씁니다.
+
+- 시트: <https://docs.google.com/spreadsheets/d/1YL-wrKRcwP_ZRTpt1e2Sqdxjr_0wJeo5VT9AtKv5wrA/edit>
+- 서버 코드: 작업 폴더의 `downloads/블로그_댓글_AppsScript.txt` (같은 내용의 `.gs`)
+
+**처음 한 번만 하면 되는 일**
+
+1. 위 시트를 열고 [확장 프로그램] → [Apps Script] 를 엽니다.
+2. 기본 `Code.gs` 를 지우고 `downloads/블로그_댓글_AppsScript.txt` 내용을 붙여 넣고 저장합니다.
+3. 함수 `setup` 을 한 번 실행합니다(권한 승인). 머리글과 서식이 만들어집니다.
+4. [배포] → [새 배포] → 유형 **웹 앱**,
+   실행: **나**, 액세스: **모든 사용자** → 나온 `…/exec` 주소를 복사합니다.
+5. `_config.yml` 의 `comments.api_url` 에 그 주소를 넣고 커밋·푸시합니다.
+
+그때까지 댓글 자리에는 "준비하고 있어요" 안내만 나오고, 오류는 나지 않습니다.
+
+**댓글 관리**: 시트 `댓글` 탭에서 `status` 를 `visible` ↔ `hidden` 으로 바꾸거나 행을 지우면
+블로그에서 바로 사라집니다. `client_hash` 는 도배 방지용 익명 표식이라 화면에 나가지 않습니다.
+
+## 검색엔진·광고 설정
+
+`_config.yml` 에서 값만 채우면 켜집니다. 비워 두면 아무것도 나가지 않습니다.
+
+```yaml
+verification:
+  google: ""   # 구글 서치 콘솔 HTML 태그의 content
+  naver: ""    # 네이버 서치어드바이저 HTML 태그의 content
+
+adsense:
+  client: ""   # ca-pub-…
+  slot_top: "" # 글 위 광고 단위
+  slot_bottom: "" # 글 아래 광고 단위
+```
+
+- 검색엔진 제출: <https://search.google.com/search-console> · <https://searchadvisor.naver.com>
+- 사이트맵 주소: <https://pansoriarts.github.io/sitemap.xml>
+- 애드센스 승인 뒤 `ads.txt` 의 예시 줄 주석을 풀고 `pub-…` 값을 채웁니다.

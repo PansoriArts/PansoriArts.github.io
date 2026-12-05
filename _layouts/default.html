@@ -3,17 +3,117 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- comment -%} ── 검색·공유에 쓰는 값들을 한곳에서 정합니다 ── {%- endcomment -%}
+  {%- assign seo_desc = page.description | default: site.description | strip_newlines | strip -%}
+  {%- assign seo_image = page.image | default: site.seo.default_image -%}
+  {%- unless seo_image contains '://' -%}{%- assign seo_image = seo_image | absolute_url -%}{%- endunless -%}
+  {%- assign og_type = 'website' -%}
+  {%- if page.layout == 'post' -%}{%- assign og_type = 'article' -%}{%- endif -%}
   <title>{% if page.title and page.title != site.title and page.url != "/" %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }} | {{ site.tagline }}{% endif %}</title>
-  <meta name="description" content="{% if page.description %}{{ page.description | strip_newlines }}{% else %}{{ site.description }}{% endif %}">
-  {% if page.tags %}<meta name="keywords" content="{{ page.tags | join: ', ' }}">{% endif %}
+  <meta name="description" content="{{ seo_desc | escape }}">
+  {% if page.tags %}<meta name="keywords" content="{{ page.tags | join: ', ' | escape }}">{% endif %}
+  <meta name="author" content="{{ site.author.name }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
+
+  {%- comment -%} ── 검색엔진 소유 확인 (_config.yml 의 verification 값) ── {%- endcomment -%}
+  {%- if site.verification.google and site.verification.google != '' %}
+  <meta name="google-site-verification" content="{{ site.verification.google }}">
+  {%- endif %}
+  {%- if site.verification.naver and site.verification.naver != '' %}
+  <meta name="naver-site-verification" content="{{ site.verification.naver }}">
+  {%- endif %}
+
+  {%- comment -%} ── 카카오톡·페이스북·엑스(X)·슬랙 공유 미리보기 ── {%- endcomment -%}
   <meta property="og:site_name" content="{{ site.title }}">
-  <meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
-  <meta property="og:description" content="{% if page.description %}{{ page.description | strip_newlines }}{% else %}{{ site.description }}{% endif %}">
+  <meta property="og:type" content="{{ og_type }}">
+  <meta property="og:title" content="{% if page.title %}{{ page.title | escape }}{% else %}{{ site.title }}{% endif %}">
+  <meta property="og:description" content="{{ seo_desc | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:locale" content="ko_KR">
-  {% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  <meta property="og:image" content="{{ seo_image }}">
+  <meta property="og:image:alt" content="{{ page.title | default: site.title | escape }}">
+  {%- if page.layout == 'post' %}
+  <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+  {%- if page.categories.size > 0 %}
+  <meta property="article:section" content="{{ page.categories | first }}">
+  {%- endif %}
+  {%- for tag in page.tags %}
+  <meta property="article:tag" content="{{ tag | escape }}">
+  {%- endfor %}
+  {%- endif %}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{% if page.title %}{{ page.title | escape }}{% else %}{{ site.title }}{% endif %}">
+  <meta name="twitter:description" content="{{ seo_desc | escape }}">
+  <meta name="twitter:image" content="{{ seo_image }}">
+
+  {%- comment -%} ── 구조화 데이터(JSON-LD): 구글·네이버가 글을 더 잘 알아보게 ── {%- endcomment -%}
+  {%- if page.layout == 'post' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": {{ page.url | absolute_url | jsonify }} },
+    "headline": {{ page.title | jsonify }},
+    "description": {{ seo_desc | jsonify }},
+    "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+    "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+    "inLanguage": "ko-KR",
+    "author": { "@type": "Person", "name": "{{ site.author.name }}", "url": {{ '/about/' | absolute_url | jsonify }} },
+    "publisher": { "@type": "Organization", "name": "{{ site.title }}", "logo": { "@type": "ImageObject", "url": {{ '/assets/favicon.svg' | absolute_url | jsonify }} } },
+    "image": [ {{ seo_image | jsonify }} ],
+    "keywords": {{ page.tags | join: ', ' | jsonify }},
+    "isPartOf": { "@type": "Blog", "name": {{ site.title | jsonify }}, "url": {{ '/' | absolute_url | jsonify }} }
+  }
+  </script>
+  {%- elsif page.url == '/' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": {{ site.title | jsonify }},
+    "alternateName": "판소리아르츠 블로그",
+    "url": {{ '/' | absolute_url | jsonify }},
+    "description": {{ seo_desc | jsonify }},
+    "inLanguage": "ko-KR",
+    "publisher": {
+      "@type": "Organization",
+      "name": {{ site.title | jsonify }},
+      "url": {{ '/' | absolute_url | jsonify }},
+      "logo": { "@type": "ImageObject", "url": {{ '/assets/favicon.svg' | absolute_url | jsonify }} },
+      "address": { "@type": "PostalAddress", "addressRegion": "경상남도", "addressLocality": "김해시", "addressCountry": "KR" }
+    }
+  }
+  </script>
+  {%- else %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": {{ page.title | default: site.title | jsonify }},
+    "url": {{ page.url | absolute_url | jsonify }},
+    "description": {{ seo_desc | jsonify }},
+    "inLanguage": "ko-KR",
+    "isPartOf": { "@type": "WebSite", "name": {{ site.title | jsonify }}, "url": {{ '/' | absolute_url | jsonify }} }
+  }
+  </script>
+  {%- endif %}
+
+  {%- if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
   <meta name="theme-color" content="#fbf7ef">
+
+  {%- comment -%} ── 애드센스: _config.yml 의 adsense.client 가 채워졌을 때만 나갑니다 ── {%- endcomment -%}
+  {%- if site.adsense.client and site.adsense.client != '' %}
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.adsense.client }}" crossorigin="anonymous"></script>
+  {%- if site.adsense.auto_ads %}
+  <script>
+    (adsbygoogle = window.adsbygoogle || []).push({
+      google_ad_client: "{{ site.adsense.client }}",
+      enable_page_level_ads: true
+    });
+  </script>
+  {%- endif %}
+  {%- endif %}
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
@@ -63,6 +163,7 @@
         <a href="{{ '/class/' | relative_url }}">잼난 국악수업</a>
         <a href="{{ '/chaebo/' | relative_url }}">채보 도우미</a>
         <a href="{{ '/about/' | relative_url }}">판소리아르츠</a>
+        <a href="{{ '/privacy/' | relative_url }}">개인정보처리방침</a>
         <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
         <a href="{{ '/admin/' | relative_url }}" rel="nofollow">글 관리</a>
       </div>

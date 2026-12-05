@@ -15,5 +15,9 @@ layout: default
     <div class="page-body">
       {{ content }}
     </div>
+
+    {% include ad.html slot=site.adsense.slot_bottom position="bottom" %}
+
+    {% include comments.html %}
   </article>
 </div>
