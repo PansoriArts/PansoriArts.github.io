@@ -68,7 +68,7 @@ description: "목록과 검색 결과에 보일 한두 줄 소개"
 
 댓글은 구글 시트에 쌓이고, Apps Script 웹 앱이 읽고 씁니다.
 
-- 시트: <https://docs.google.com/spreadsheets/d/1YL-wrKRcwP_ZRTpt1e2Sqdxjr_0wJeo5VT9AtKv5wrA/edit>
+- 시트: 드라이브의 「판소리아르츠_블로그_댓글」 (탭 `댓글`·`안내`)
 - 서버 코드: 작업 폴더의 `downloads/블로그_댓글_AppsScript.txt` (같은 내용의 `.gs`)
 
 **처음 한 번만 하면 되는 일**
