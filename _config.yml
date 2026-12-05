@@ -84,7 +84,7 @@ categories:
 # api_url 이 비어 있는 동안에는 댓글 자리에 안내 문구만 나오고 오류는 나지 않습니다.
 comments:
   enabled: true
-  api_url: ""                # 예: "https://script.google.com/macros/s/AKfy…/exec"
+  api_url: "https://script.google.com/macros/s/AKfycbwBtZfR6bNCk46vlTfddbnKkcn40fjtDuP_OMjDL7XPqnUe6v7sgFWp64yyjnXY-My2_g/exec"
   nick_min: 2
   nick_max: 16
   content_min: 2
