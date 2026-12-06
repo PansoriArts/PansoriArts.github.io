@@ -682,17 +682,40 @@
     sel.addRange(r);
   };
 
+  Editor.prototype.plainText = function (b) {
+    if (!b.content) return '';
+    var i, out = [];
+    if (b.type === 'list') {
+      var li = b.content.querySelectorAll('li');
+      for (i = 0; i < li.length; i++) out.push(inlineMd(li[i]).trim());
+      return out.join('\n');
+    }
+    if (b.type === 'quote') {
+      var ps = b.content.querySelectorAll('p');
+      for (i = 0; i < ps.length; i++) out.push(inlineMd(ps[i]).trim());
+      if (!out.length) out.push(inlineMd(b.content).trim());
+      return out.join('\n');
+    }
+    if (b.type === 'box') {
+      var cps = b.content.querySelectorAll('p');
+      for (i = 0; i < cps.length; i++) out.push(inlineMd(cps[i]).trim());
+      return out.join('\n');
+    }
+    return inlineMd(b.content).trim();
+  };
+
   Editor.prototype.setType = function (b, type) {
     var idx = this.indexOf(b);
     if (idx < 0) return;
-    var text = b.type === 'para' || b.type === 'heading' ? b.raw : '';
-    if (b.type === 'para' || b.type === 'heading' || b.type === 'box' || b.type === 'list' || b.type === 'quote') {
-      text = inlineMd(b.content || b.el).trim();
-    }
-    var nb = this.makeBlock(type, text);
+    var text = this.plainText(b);
+    var lines = text.split('\n');
+    var body = text;
+    if (type === 'para' || type === 'h2' || type === 'h3') body = lines.join(' ');
+    if (type === 'list') body = lines.map(function (l) { return '- ' + l.replace(/^\s*[-*+]\s*/, ''); }).join('\n');
+    if (type === 'quote') body = lines.map(function (l) { return '> ' + l.replace(/^\s*>\s*/, ''); }).join('\n');
+    var nb = this.makeBlock(type, body);
     nb.uid = b.uid;
     nb.prefix = b.prefix;
-    if (type === 'para') { nb.type = 'para'; nb.raw = text; }
     this.blocks[idx] = nb;
     var node = this.renderBlock(nb);
     if (b.el && b.el.parentNode) b.el.parentNode.replaceChild(node, b.el);
