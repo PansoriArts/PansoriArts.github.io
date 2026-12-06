@@ -99,6 +99,10 @@ layout: default
       <a class="button button-small" href="{{ '/about/' | relative_url }}">판소리아르츠 소개 보기</a>
     </aside>
 
+    <p class="post-edit">
+      <a href="{{ '/admin/' | relative_url }}?edit={{ page.path | uri_escape }}" rel="nofollow" title="글 관리 화면에서 이 글을 고칩니다">이 글 고치기</a>
+    </p>
+
     {% include comments.html %}
   </article>
 </div>

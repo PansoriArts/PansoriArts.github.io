@@ -889,6 +889,20 @@ img { max-width: 100%; height: auto; display: block; }
   color: var(--ink-soft);
 }
 
+/* ── 글 고치기 진입 (판소리아르츠만 쓰는 작은 링크) ──────── */
+.post-edit {
+  margin: 22px 0 0;
+  text-align: right;
+}
+.post-edit a {
+  font-size: 12.5px;
+  color: var(--ink-faint);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--line-strong);
+  padding-bottom: 1px;
+}
+.post-edit a:hover { color: var(--red-deep); }
+
 /* ── 댓글 ────────────────────────────────────────────── */
 .comments {
   margin: 48px 0 0;

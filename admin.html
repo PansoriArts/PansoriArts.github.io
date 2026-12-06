@@ -6,8 +6,7 @@ permalink: /admin/
 sitemap: false
 noindex: true
 ---
-<link rel="stylesheet" href="https://uicdn.toast.com/editor/3.2.3/toastui-editor.min.css">
-<link rel="stylesheet" href="{{ '/assets/css/admin.css' | relative_url }}?v=2026-12-04c">
+<link rel="stylesheet" href="{{ '/assets/css/admin.css' | relative_url }}?v=2026-12-06a">
 
 <div class="admin" id="admin">
   <div class="admin-inner">
@@ -80,8 +79,8 @@ noindex: true
         <h2>이렇게 쓰면 됩니다</h2>
         <ol class="help-list">
           <li><strong>새 글 쓰기</strong>를 누르고 제목·날짜·분류·태그·요약을 채운 뒤 본문을 씁니다.</li>
-          <li>본문 위 버튼으로 <strong>굵게, 소제목, 목록, 인용</strong>을 넣을 수 있습니다. 마크다운을 몰라도 됩니다.</li>
-          <li><strong>사진 넣기</strong>로 폰이나 PC의 사진을 고르면 본문에 바로 들어갑니다.</li>
+          <li>본문은 <strong>블로그에 보이는 모습 그대로</strong> 나옵니다. 글자를 눌러 바로 고치고, 위 버튼으로 <strong>소제목·굵게·목록·인용</strong>을 넣으면 됩니다.</li>
+          <li><strong>사진</strong>을 누르면 폰이나 PC의 사진이 본문에 들어갑니다. 사진은 자동으로 줄여 올립니다.</li>
           <li><strong>저장</strong>을 누르면 블로그에 올라가고, 약 1분 뒤 새 글이 보입니다.</li>
         </ol>
         <p class="hint">글을 지우면 되돌릴 수 없습니다. 지우기 전에 한 번 더 확인해 주세요.</p>
@@ -98,7 +97,7 @@ noindex: true
         </div>
       </div>
 
-      <p class="page-note" id="page-note" hidden>소개 페이지는 HTML로 되어 있습니다. 글자를 고치거나 문단을 더할 때는 <strong>미리보기</strong>로 확인하며 저장해 주세요.</p>
+      <p class="page-note" id="page-note" hidden>소개 페이지는 HTML로 되어 있어서 <strong>원본(HTML)</strong>으로 열립니다. 글을 고친 뒤 <strong>쉬운 편집</strong> 탭을 누르면 블로그에 보이는 모습으로 볼 수 있습니다.</p>
 
       <div class="card meta-card">
         <div class="field">
@@ -148,15 +147,18 @@ noindex: true
 
       <div class="editor-wrap">
         <div class="editor-toolbar">
-          <span class="editor-label">본문</span>
-          <div class="row-actions">
-            <button class="btn btn-small" id="photo-btn" type="button">사진 넣기</button>
-            <input id="photo-input" type="file" accept="image/*" multiple hidden>
+          <div class="ed-tabs" role="tablist">
+            <button class="ed-tab is-on" id="tab-wysiwyg" type="button" role="tab">쉬운 편집</button>
+            <button class="ed-tab" id="tab-raw" type="button" role="tab">원본(HTML)</button>
           </div>
+          <span class="editor-label" id="editor-mode-label">블로그에 보이는 모습 그대로 고칩니다</span>
         </div>
-        <div id="editor"></div>
-        <textarea id="fallback-editor" hidden rows="22" spellcheck="false"></textarea>
-        <p class="hint">기존 글의 팁 상자·그림 같은 서식은 건드리지 않습니다. <strong>미리보기</strong> 탭에서 글의 모양을 대략 확인할 수 있습니다.</p>
+        <div id="block-editor"></div>
+        <div id="raw-wrap" hidden>
+          <textarea id="raw-editor" rows="24" spellcheck="false"></textarea>
+          <p class="hint">글의 원본 글자(마크다운·HTML)를 그대로 보여 줍니다. 도해(&lt;svg&gt;)나 그림 틀처럼 직접 고칠 수 없는 서식은 여기서 고친 뒤 <strong>쉬운 편집</strong> 탭으로 돌아오면 다시 정리됩니다.</p>
+        </div>
+        <p class="hint">건드리지 않은 부분은 저장할 때 한 글자도 바뀌지 않습니다. 도해·그림 틀 같은 서식은 <strong>쉬운 편집</strong>에서 회색 상자로 보이고, 그 안의 글은 풀이 상자만 직접 고칠 수 있습니다.</p>
       </div>
 
       <div class="save-result" id="save-result" hidden>
@@ -207,6 +209,5 @@ noindex: true
   </div>
 </div>
 
-<script src="https://uicdn.toast.com/editor/3.2.3/toastui-editor-all.min.js" defer></script>
-<script src="https://uicdn.toast.com/editor/3.2.3/i18n/ko-kr.js" defer></script>
-<script src="{{ '/assets/js/admin.js' | relative_url }}?v=2026-12-04c" defer></script>
+<script src="{{ '/assets/js/blog-blocks.js' | relative_url }}?v=2026-12-06a" defer></script>
+<script src="{{ '/assets/js/admin.js' | relative_url }}?v=2026-12-06a" defer></script>

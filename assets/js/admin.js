@@ -19,11 +19,11 @@
     posts: [],
     about: null,
     editing: null,        // {kind, path, name, sha, parsed}
-    editor: null,
+    blocks: null,         // 블록 편집기
     editorReady: false,
+    mode: 'wysiwyg',      // 'wysiwyg' | 'raw'
     bodyOriginal: '',
-    bodyAsSet: '',
-    pendingBody: null,
+    loadedBody: '',
     formSnapshot: '',
     busy: false
   };
@@ -537,98 +537,81 @@
     return li;
   }
 
-  // ── 편집기 ────────────────────────────────────────────
+  // ── 본문 편집기 (블록 편집기) ─────────────────────────
   function ensureEditor() {
     if (state.editorReady) return;
     state.editorReady = true;
-    var host = $('editor');
-    var fallback = $('fallback-editor');
-    if (window.toastui && window.toastui.Editor) {
-      try {
-        state.editor = new window.toastui.Editor({
-          el: host,
-          height: window.innerWidth < 760 ? '56vh' : '580px',
-          minHeight: '320px',
-          initialEditType: 'markdown',
-          previewStyle: 'tab',
-          hideModeSwitch: true,
-          language: 'ko-KR',
-          usageStatistics: false,
-          autofocus: false,
-          placeholder: '여기에 글을 씁니다. 위 버튼으로 굵게, 소제목, 목록, 인용을 넣을 수 있어요.',
-          hooks: { addImageBlobHook: onImageBlob }
+    if (!window.BlogBlocks) {
+      toast('편집기를 불러오지 못했습니다. 새로 고침 해 주세요.', 'error');
+      return;
+    }
+    state.blocks = window.BlogBlocks.create($('block-editor'), {
+      onChange: function () {
+        var raw = $('raw-editor');
+        if (raw && state.mode === 'raw') raw.value = state.blocks.getMarkdown();
+      },
+      onImage: function (file) {
+        if (!state.token) {
+          toast('사진을 올리려면 먼저 GitHub 토큰을 넣어 주세요.', 'error');
+          return Promise.reject(new Error('no-token'));
+        }
+        toast('사진을 올리는 중…');
+        return prepareImage(file).then(uploadImage).then(function (url) {
+          toast('사진을 올렸습니다. 저장을 누르면 블로그에 올라갑니다.');
+          return url;
+        }).catch(function (err) {
+          if (err && err.message !== 'no-token') {
+            toast(err && err.status ? apiErrorText(err) : (err && err.message) || '사진을 올리지 못했습니다.', 'error');
+          }
+          throw err;
         });
-      } catch (e) {
-        state.editor = null;
       }
-    }
-    if (state.editor) {
-      if (state.pendingBody != null) {
-        var b = state.pendingBody;
-        state.pendingBody = null;
-        setBody(b);
-      }
-    } else {
-      hide(host);
-      show(fallback);
-      if (state.pendingBody != null) {
-        fallback.value = state.pendingBody;
-        state.pendingBody = null;
-        state.bodyAsSet = fallback.value;
-      }
-    }
-  }
-
-  function fallbackShown() {
-    var fb = $('fallback-editor');
-    return fb && !fb.hidden;
+    });
   }
 
   function setBody(text) {
     text = String(text == null ? '' : text);
     state.bodyOriginal = text;
-    if (!state.editorReady) {
-      state.pendingBody = text;
-      state.bodyAsSet = text;
-      return;
-    }
-    if (state.editor) {
-      state.editor.setMarkdown(text, false);
-      state.bodyAsSet = state.editor.getMarkdown();
-      try { state.editor.setScrollTop(0); } catch (e) { /* 무시 */ }
-      window.setTimeout(function () {
-        if (state.editor) { try { state.editor.setScrollTop(0); } catch (e) { /* 무시 */ } }
-      }, 80);
-    } else {
-      var fb = $('fallback-editor');
-      fb.value = text;
-      state.bodyAsSet = fb.value;
-    }
+    ensureEditor();
+    var raw = $('raw-editor');
+    if (raw) raw.value = text;
+    if (state.blocks) state.blocks.setMarkdown(text);
   }
 
   function currentBody() {
-    if (state.editor) {
-      var now = state.editor.getMarkdown();
-      if (now === state.bodyAsSet && state.bodyOriginal) return state.bodyOriginal;
-      return now;
+    if (state.mode === 'raw') {
+      var raw = $('raw-editor');
+      return raw ? raw.value : state.bodyOriginal;
     }
-    var fb = $('fallback-editor');
-    if (!fb) return state.bodyOriginal;
-    if (fb.value === state.bodyAsSet && state.bodyOriginal) return state.bodyOriginal;
-    return fb.value;
+    if (state.blocks) return state.blocks.getMarkdown();
+    return state.bodyOriginal;
   }
 
-  function insertIntoBody(text) {
-    if (state.editor && typeof state.editor.insertText === 'function') {
-      state.editor.insertText(text);
-      return;
+  function setMode(mode) {
+    if (state.mode === mode) return;
+    if (mode === 'raw') {
+      var text = currentBody();
+      $('raw-editor').value = text;
+      hide($('block-editor'));
+      show($('raw-wrap'));
+      $('tab-raw').classList.add('is-on');
+      $('tab-wysiwyg').classList.remove('is-on');
+      $('tab-raw').setAttribute('aria-selected', 'true');
+      $('tab-wysiwyg').setAttribute('aria-selected', 'false');
+      $('editor-mode-label').textContent = '글자 그대로 고칩니다 — 도해·서식은 여기서';
+      state.mode = 'raw';
+    } else {
+      var t = $('raw-editor').value;
+      if (state.blocks) state.blocks.setMarkdown(t);
+      hide($('raw-wrap'));
+      show($('block-editor'));
+      $('tab-wysiwyg').classList.add('is-on');
+      $('tab-raw').classList.remove('is-on');
+      $('tab-wysiwyg').setAttribute('aria-selected', 'true');
+      $('tab-raw').setAttribute('aria-selected', 'false');
+      $('editor-mode-label').textContent = '블로그에 보이는 모습 그대로 고칩니다';
+      state.mode = 'wysiwyg';
     }
-    if (state.editor) {
-      state.editor.setMarkdown(state.editor.getMarkdown() + '\n\n' + text + '\n', true);
-      return;
-    }
-    var fb = $('fallback-editor');
-    fb.value = fb.value + '\n\n' + text + '\n';
   }
 
   // ── 사진 ──────────────────────────────────────────────
@@ -697,49 +680,6 @@
     });
   }
 
-  function onImageBlob(blob, callback) {
-    if (!state.token) {
-      toast('사진을 올리려면 먼저 GitHub 토큰을 넣어 주세요.', 'error');
-      return;
-    }
-    toast('사진을 올리는 중…');
-    prepareImage(blob).then(uploadImage).then(function (url) {
-      callback(url, blob.name || '사진');
-      toast('사진을 올렸습니다.');
-    }).catch(function (err) {
-      toast(err && err.status ? apiErrorText(err) : (err && err.message) || '사진을 올리지 못했습니다.', 'error');
-    });
-  }
-
-  function onPhotoPicked(ev) {
-    var files = Array.prototype.slice.call(ev.target.files || []);
-    ev.target.value = '';
-    if (!files.length) return;
-    if (!state.token) {
-      toast('사진을 올리려면 먼저 GitHub 토큰을 넣어 주세요.', 'error');
-      return;
-    }
-    var btn = $('photo-btn');
-    btn.disabled = true;
-    var chain = Promise.resolve();
-    var done = 0;
-    files.forEach(function (file) {
-      chain = chain.then(function () {
-        return prepareImage(file).then(uploadImage).then(function (url) {
-          insertIntoBody('\n![' + (file.name || '사진').replace(/[\[\]]/g, '') + '](' + url + ')\n');
-          done += 1;
-        });
-      });
-    });
-    chain.then(function () {
-      btn.disabled = false;
-      toast(done + '장의 사진을 넣었습니다. 저장을 눌러야 블로그에 올라갑니다.');
-    }).catch(function (err) {
-      btn.disabled = false;
-      toast(err && err.status ? apiErrorText(err) : (err && err.message) || '사진을 올리지 못했습니다.', 'error');
-    });
-  }
-
   // ── 폼 채우기/읽기 ────────────────────────────────────
   function fillForm(item) {
     var d = item.data;
@@ -787,6 +727,7 @@
 
   function openPost(post) {
     state.editing = { kind: 'post', path: post.path, name: post.name, sha: post.sha, parsed: post.parsed };
+    state.loadedBody = post.body || '';
     hide($('field-path'));
     $('field-date').hidden = false;
     $('field-category').hidden = false;
@@ -796,13 +737,16 @@
     $('save-result').hidden = true;
     showView('editor');
     ensureEditor();
+    setMode('wysiwyg');
     fillForm(post);
+    setUrlEdit(post.path);
     focusTitle();
   }
 
   function newPost() {
     var parsed = { data: { title: '', date: '', categories: [], tags: [], description: '', heading: '' }, extras: [], body: '' };
     state.editing = { kind: 'post', path: null, name: null, sha: null, parsed: parsed };
+    state.loadedBody = '';
     $('field-path').hidden = false;
     $('field-date').hidden = false;
     $('field-category').hidden = false;
@@ -812,6 +756,7 @@
     $('save-result').hidden = true;
     showView('editor');
     ensureEditor();
+    setMode('wysiwyg');
     $('f-title').value = '';
     $('f-date').value = nowInput();
     $('f-category').value = '';
@@ -821,6 +766,7 @@
     updateSlugPrefix();
     setBody('');
     state.formSnapshot = snapshot();
+    setUrlEdit('');
     focusTitle();
   }
 
@@ -831,6 +777,7 @@
       return;
     }
     state.editing = { kind: 'page', path: about.path, name: about.name, sha: about.sha, parsed: about.parsed };
+    state.loadedBody = about.body || '';
     $('field-path').hidden = true;
     $('field-date').hidden = true;
     $('field-category').hidden = true;
@@ -841,6 +788,8 @@
     showView('editor');
     ensureEditor();
     fillForm(about);
+    setMode('raw');
+    setUrlEdit(about.path);
     window.scrollTo(0, 0);
   }
 
@@ -854,10 +803,12 @@
     if (isDirty()) {
       openModal('저장하지 않고 나갈까요?', '고친 내용이 아직 저장되지 않았습니다.', '나가기', function () {
         state.formSnapshot = snapshot();
+        setUrlEdit('');
         showView('list');
       });
       return;
     }
+    setUrlEdit('');
     showView('list');
   }
 
@@ -868,6 +819,30 @@
     if ($('save-btn')) { $('save-btn').disabled = on; $('save-btn').textContent = label; }
     if ($('save-btn-2')) { $('save-btn-2').disabled = on; $('save-btn-2').textContent = label; }
     if ($('back-btn')) $('back-btn').disabled = on;
+  }
+
+  // 원본 서식이 실수로 사라지지 않았는지 확인합니다.
+  function formCounts(text) {
+    text = String(text || '');
+    return {
+      svg: (text.match(/<svg[\s>]/g) || []).length,
+      figure: (text.match(/<figure[\s>]/g) || []).length,
+      box: (text.match(/markdown="1"/g) || []).length,
+      liquid: (text.match(/\{\{/g) || []).length,
+      strong: (text.match(/\*\*/g) || []).length
+    };
+  }
+
+  function lossReport(before, after) {
+    var a = formCounts(before);
+    var b = formCounts(after);
+    var lost = [];
+    if (b.svg < a.svg) lost.push('도해 ' + (a.svg - b.svg) + '개');
+    if (b.figure < a.figure) lost.push('그림 틀 ' + (a.figure - b.figure) + '개');
+    if (b.box < a.box) lost.push('풀이 상자 ' + (a.box - b.box) + '개');
+    if (b.liquid < a.liquid) lost.push('이미지 주소 ' + (a.liquid - b.liquid) + '곳');
+    if (b.strong * 2 < a.strong) lost.push('굵은 글씨 절반 이상');
+    return lost;
   }
 
   function save() {
@@ -883,6 +858,18 @@
       return;
     }
 
+    var lost = lossReport(state.loadedBody, body);
+    if (lost.length) {
+      openModal('서식이 빠졌습니다',
+        lost.join(', ') + '이(가) 원본보다 적습니다.\n일부러 지운 것이 아니라면 「취소」를 누르고 원본(HTML) 탭에서 확인해 주세요.',
+        '그래도 저장', function () { doSave(body, f); });
+      return;
+    }
+    doSave(body, f);
+  }
+
+  function doSave(body, f) {
+    if (state.busy || !state.editing) return;
     var path = state.editing.path;
     if (!path) {
       var slug = slugify($('f-path').value) || slugify(f.title) || ('post-' + Date.now());
@@ -928,11 +915,12 @@
       state.editing.parsed.data.title = titleOut;
       if (headingOut) state.editing.parsed.data.heading = headingOut;
       state.bodyOriginal = body;
-      if (state.editor) state.bodyAsSet = state.editor.getMarkdown();
-      else state.bodyAsSet = $('fallback-editor').value;
+      state.loadedBody = body;
+      if (state.blocks) state.blocks.commit();
       $('field-path').hidden = true;
       $('editor-what').textContent = state.editing.kind === 'page' ? '소개 페이지 고치기' : '글 고치기';
       state.formSnapshot = snapshot();
+      if (!isPage) setUrlEdit(state.editing.path);
       setSaving(false);
 
       var url = isPage ? (SITE + '/about/') : postUrl(state.editing.path);
@@ -1134,8 +1122,8 @@
     on($('save-btn'), 'click', save);
     on($('save-btn-2'), 'click', save);
     on($('save-again'), 'click', function () { hide($('save-result')); });
-    on($('photo-btn'), 'click', function () { $('photo-input').click(); });
-    on($('photo-input'), 'change', onPhotoPicked);
+    on($('tab-wysiwyg'), 'click', function () { setMode('wysiwyg'); });
+    on($('tab-raw'), 'click', function () { setMode('raw'); });
     on($('f-date'), 'change', updateSlugPrefix);
     on($('modal-cancel'), 'click', closeModal);
     on($('token-modal-form'), 'submit', submitModalToken);
@@ -1168,13 +1156,62 @@
     });
   }
 
+  // ── 주소(?edit=)와 글 바로 열기 ───────────────────────
+  var EDIT_PATH_RE = /^(_posts\/[A-Za-z0-9._-]+\.(md|markdown)|about\.md)$/;
+
+  function setUrlEdit(path) {
+    try {
+      var url = window.location.pathname + (path ? '?edit=' + encodeURIComponent(path) : '');
+      window.history.replaceState(null, '', url);
+    } catch (e) { /* 주소를 못 바꿔도 편집은 됩니다 */ }
+  }
+
+  function openPath(path) {
+    toast('글을 불러오는 중…');
+    api('/contents/' + encodePath(path) + '?ref=' + BRANCH).then(function (res) {
+      var parsed = parseFile(b64ToText(res.content));
+      var item = {
+        kind: path === 'about.md' ? 'page' : 'post',
+        path: res.path,
+        name: res.path.split('/').pop(),
+        sha: res.sha,
+        parsed: parsed,
+        data: parsed.data,
+        body: parsed.body
+      };
+      if (item.kind === 'page') { state.about = item; openPage(); }
+      else openPost(item);
+      toast('불러왔습니다. 고친 뒤 「저장」을 눌러 주세요.');
+    }).catch(function (err) {
+      toast('글을 열지 못했습니다. ' + apiErrorText(err), 'error');
+    });
+  }
+
+  function openFromUrl() {
+    var path = '';
+    try {
+      var params = new URLSearchParams(window.location.search);
+      path = params.get('edit') || '';
+    } catch (e) { path = ''; }
+    if (!path) return false;
+    try { path = decodeURIComponent(path); } catch (e) { /* 그대로 */ }
+    path = path.replace(/^\/+/, '');
+    if (!EDIT_PATH_RE.test(path)) {
+      toast('편집 주소가 올바르지 않습니다. 글 목록에서 골라 주세요.', 'error');
+      return false;
+    }
+    openPath(path);
+    return true;
+  }
+
   function start() {
     if (!$('view-list')) return;
     state.token = getToken();
     renderToken();
     bind();
-    loadPosts();
     loadAbout();
+    openFromUrl();
+    loadPosts();
     checkSavedToken();
   }
 
@@ -1194,7 +1231,9 @@
     postUrl: postUrl,
     currentBody: currentBody,
     setBody: setBody,
+    setMode: setMode,
     save: save,
+    openPath: openPath,
     loadPosts: loadPosts
   };
 })();

@@ -389,44 +389,269 @@
   color: var(--ink-soft);
 }
 
-.editor-wrap .toastui-editor-defaultUI {
+/* ── 본문 편집기: 탭 ─────────────────────────────────── */
+.ed-tabs {
+  display: inline-flex;
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+.ed-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-faint);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.ed-tab.is-on {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(60, 45, 25, .12);
+}
+.ed-tab:active { transform: translateY(1px); }
+
+/* ── 본문 편집기: 도구 막대 ──────────────────────────── */
+.blk-editor { margin-top: 4px; }
+
+.blk-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 6px;
+  margin: 0 -4px 10px;
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.blk-tgroup {
+  display: inline-flex;
+  gap: 4px;
+  padding-right: 8px;
+  border-right: 1px solid var(--line);
+}
+.blk-tgroup:last-child { border-right: 0; padding-right: 0; }
+.blk-tool {
+  appearance: none;
+  border: 1px solid transparent;
+  background: var(--card);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 9px 10px;
+  min-height: 36px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.blk-tool.is-icon { min-width: 36px; padding: 9px 8px; font-size: 15px; }
+.blk-tool:active { background: var(--paper-deep); transform: translateY(1px); }
+
+/* ── 본문 편집기: 글 — 블로그와 같은 모습 ────────────── */
+.blk-body {
+  background: var(--card);
   border: 1px solid var(--line-strong);
   border-radius: 10px;
-  font-family: var(--font-sans);
-  background: var(--paper);
-}
-.editor-wrap .toastui-editor-toolbar {
-  background: var(--paper-deep);
-  border-bottom: 1px solid var(--line);
-  border-radius: 10px 10px 0 0;
-}
-.editor-wrap .toastui-editor-md-tab-container { background: var(--paper-deep); border-bottom: 1px solid var(--line); }
-.editor-wrap .toastui-editor-contents,
-.editor-wrap .toastui-editor-md-preview {
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.85;
+  padding: 20px 18px 8px;
+  font-size: 17px;
+  line-height: 1.95;
   color: var(--ink);
+  font-family: var(--font-sans);
 }
-.editor-wrap .toastui-editor-main { background: var(--paper); }
-.editor-wrap .toastui-editor-md-container,
-.editor-wrap .toastui-editor-md-preview { background: var(--paper); }
-.editor-wrap .ProseMirror { background: var(--paper); }
 
-#fallback-editor {
+.blk { position: relative; margin: 0 0 1.1em; }
+.blk-body p, .blk-body blockquote p { margin: 0 0 1.1em; }
+.blk-body p:last-child { margin-bottom: 0; }
+
+.blk-body h2, .blk-body h3 {
+  font-family: var(--font-serif);
+  letter-spacing: -0.015em;
+  margin: 1.6em 0 .7em;
+}
+.blk-body h2 {
+  padding-left: 14px;
+  border-left: 5px solid var(--red);
+  font-size: 23px;
+  line-height: 1.5;
+}
+.blk-body h3 { font-size: 19.5px; line-height: 1.55; color: var(--red-deep); }
+
+.blk-body strong { font-weight: 700; color: var(--ink); background: linear-gradient(transparent 64%, rgba(169, 128, 31, .17) 64%); }
+.blk-body em { font-style: normal; color: var(--blue); font-weight: 600; }
+
+.blk-body ul, .blk-body ol { margin: 0 0 1.1em; padding-left: 1.35em; }
+.blk-body li { margin-bottom: .45em; }
+.blk-body li::marker { color: var(--red); }
+
+.blk-body blockquote {
+  margin: 1.2em 0;
+  padding: 16px 18px;
+  background: var(--gold-wash);
+  border-left: 5px solid var(--gold);
+  border-radius: 0 12px 12px 0;
+  color: var(--ink-soft);
+}
+.blk-body blockquote p:last-child { margin-bottom: 0; }
+
+.blk-body a { color: var(--red-deep); text-decoration: underline; text-underline-offset: 2px; }
+.blk-body img { max-width: 100%; height: auto; border-radius: 10px; }
+
+.blk-body hr, .blk-body .blk-hr {
+  margin: 1.8em 0;
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+}
+
+/* 풀이 상자 */
+.blk-body .blk-box {
+  position: relative;
+  margin: 1.2em 0;
+  padding: 18px 20px 14px;
+  background: var(--blue-wash);
+  border: 1px solid #cddee9;
+  border-radius: 12px;
+  font-size: 15.5px;
+  line-height: 1.85;
+  color: #25455c;
+}
+.blk-body .blk-box::before {
+  content: "쉬운 풀이";
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #f4f9fc;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+.blk-body .blk-box p { margin: 0 0 .7em; }
+.blk-body .blk-box p:last-child { margin-bottom: 0; }
+.blk-body .blk-box strong { background: none; color: #17303f; }
+
+/* 원본 HTML 블록(도해·그림 틀 등) — 보이기만, 손대지 않음 */
+.blk.is-protected .blk-html {
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+  padding: 14px;
+  background: repeating-linear-gradient(45deg, rgba(240, 233, 220, .5) 0 10px, rgba(248, 244, 236, .5) 10px 20px);
+  cursor: default;
+}
+.blk.is-protected .blk-html figure { margin: 0; }
+.blk.is-protected .blk-html figcaption { font-size: 13px; color: var(--ink-faint); text-align: center; margin-top: 8px; }
+.blk.is-protected .blk-html svg { max-width: 100%; height: auto; }
+.blk-badge {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: #8b7d63;
+  letter-spacing: .02em;
+}
+
+/* 블록마다 붙는 작은 메뉴 단추 */
+.blk-tools {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  opacity: 0;
+  transition: opacity .12s;
+  z-index: 5;
+}
+.blk:hover > .blk-tools,
+.blk:focus-within > .blk-tools { opacity: 1; }
+@media (hover: none) { .blk-tools { opacity: .55; } }
+.blk-menu {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink-faint);
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  line-height: 1;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.blk-pop {
+  position: absolute;
+  z-index: 400;
+  min-width: 168px;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  box-shadow: 0 12px 28px -18px rgba(50, 38, 20, .5);
+  padding: 6px;
+}
+.blk-pop-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 14px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.blk-pop-item:hover { background: var(--paper-deep); }
+.blk-pop-item.is-danger { color: #a33c2f; }
+
+/* 편집 중인 빈 문단 표시 */
+.blk-body [contenteditable="true"]:empty::before {
+  content: "여기에 씁니다";
+  color: #bbb2a4;
+}
+.blk-body [contenteditable="true"]:focus { outline: none; }
+.blk-body .blk:focus-within { background: rgba(169, 128, 31, .05); border-radius: 8px; }
+
+.blk-foot { padding: 10px 2px 4px; }
+.blk-add {
+  appearance: none;
+  border: 1px dashed var(--line-strong);
+  background: transparent;
+  color: var(--ink-faint);
+  font: inherit;
+  font-size: 13.5px;
+  padding: 9px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  width: 100%;
+}
+.blk-add:active { background: var(--paper-deep); }
+
+/* 원본 글자 보기 */
+#raw-wrap { margin-top: 4px; }
+#raw-editor {
+  width: 100%;
+  box-sizing: border-box;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 15px;
-  line-height: 1.7;
-  min-height: 320px;
+  font-size: 14px;
+  line-height: 1.75;
+  padding: 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 420px;
+  resize: vertical;
 }
-
-/* 편집기 안에서는 사이트의 상자 이름표(쉬운 풀이·예를 들면)를 감춘다 */
-.editor-wrap .toastui-editor-contents .tip::before,
-.editor-wrap .toastui-editor-contents .example::before {
-  content: none !important;
-  display: none !important;
-}
-
 /* 토큰 안내 창 */
 #token-modal .modal-box { width: min(100%, 470px); }
 #token-modal .modal-box p { margin-bottom: 10px; }
@@ -564,3 +789,4 @@
   .input-title { font-size: 17px !important; }
   .post-title-btn { font-size: 16px; }
 }
+
