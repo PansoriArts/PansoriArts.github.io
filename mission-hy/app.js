@@ -977,7 +977,7 @@
         else loadParent();
         break;
       case 'open-settings': {
-        if (S.role === 'parent') { S.settingsUnlocked = true; setView('settings'); }
+        if (S.role === 'parent') { S.settingsUnlocked = false; setView('settings'); }
         else { S.pwVisible = false; setView('settingsLock'); }
         break;
       }
@@ -1170,10 +1170,11 @@
         loadChild(S.role);
       }
     } else {
-      if (S.settingsUnlocked) {
+      // 아이 화면에서 연 설정은 다른 앱에 다녀오면 다시 잠깁니다(앱과 같은 규칙).
+      if (S.role !== 'parent' && S.settingsUnlocked) {
         S.settingsUnlocked = false;
         if (S.view === 'settings') {
-          S.view = S.role === 'parent' ? 'parent' : 'child';
+          S.view = 'child';
           render('top');
         }
       }
