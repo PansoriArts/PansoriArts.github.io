@@ -137,7 +137,7 @@
         message: root.message || ERROR_TEXT[code] || '연결에 문제가 생겼어요. 잠시 뒤 다시 해 보세요.'
       };
     }
-    if (root.children) {
+    if (root.children && typeof root.children === 'object' && !Array.isArray(root.children)) {
       var h = parseState(root.children.H);
       var y = parseState(root.children.Y);
       if (!h || !y) {
@@ -399,7 +399,7 @@
     } else {
       body = summaryCard(st, 'retry-child', false) +
         overviewCard(st, false) +
-        missionSection(st, 'child', false);
+        missionSection(st, child, false);
     }
     return '' +
       '<header class="topbar">' +
@@ -1116,7 +1116,8 @@
         toast('연결을 확인하는 중…');
         api({ action: 'ping', password: PASSWORD }).then(function (res) {
           if (res.ok) {
-            S.connectionNote = '연결됐어요 · ' + (res.message || '정상');
+            var noteText = String(res.message || '').replace(/^연결됨\s*·\s*/, '');
+            S.connectionNote = noteText ? '연결됐어요 · ' + noteText : '연결됐어요 (서버 정상)';
             S.error = null;
             toast('연결에 성공했어요.');
           } else {
