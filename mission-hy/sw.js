@@ -1,5 +1,7 @@
-/* 용돈 미션 (웹) — 홈 화면에 추가했을 때 화면 껍데기만 저장해 둡니다. */
-var CACHE = 'allowance-mission-shell-v1';
+/* 용돈 미션 (웹) — 홈 화면에 추가했을 때 화면 껍데기만 저장해 둡니다.
+   평소에는 늘 새 파일을 먼저 받아 오고(고친 내용이 바로 보이게),
+   인터넷이 없을 때만 저장해 둔 껍데기로 엽니다. */
+var CACHE = 'allowance-mission-shell-v2';
 var SHELL = ['./', './index.html', './app.css', './app.js', './manifest.json',
   './icon-192.png', './icon-512.png', './apple-touch-icon-180.png'];
 
@@ -28,26 +30,16 @@ self.addEventListener('fetch', function (event) {
   try { url = new URL(request.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return;
 
-  if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (cache) { cache.put('./index.html', copy); });
-        return res;
-      }).catch(function () {
-        return caches.match('./index.html');
-      })
-    );
-    return;
-  }
-
   event.respondWith(
-    caches.match(request).then(function (hit) {
-      if (hit) return hit;
-      return fetch(request).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (cache) { cache.put(request, copy); });
-        return res;
+    fetch(request, { cache: 'no-store' }).then(function (res) {
+      var copy = res.clone();
+      caches.open(CACHE).then(function (cache) { cache.put(request, copy); });
+      return res;
+    }).catch(function () {
+      return caches.match(request).then(function (hit) {
+        if (hit) return hit;
+        if (request.mode === 'navigate') return caches.match('./index.html');
+        return Response.error();
       });
     })
   );
