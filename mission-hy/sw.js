@@ -1,7 +1,7 @@
 /* 용돈 미션 (웹) — 홈 화면에 추가했을 때 화면 껍데기만 저장해 둡니다.
    평소에는 늘 새 파일을 먼저 받아 오고(고친 내용이 바로 보이게),
    인터넷이 없을 때만 저장해 둔 껍데기로 엽니다. */
-var CACHE = 'allowance-mission-shell-v2';
+var CACHE = 'allowance-mission-shell-v3';
 var SHELL = ['./', './index.html', './app.css', './app.js', './manifest.json',
   './icon-192.png', './icon-512.png', './apple-touch-icon-180.png'];
 

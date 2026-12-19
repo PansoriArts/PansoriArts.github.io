@@ -61,6 +61,39 @@
   function compact(n) { return Number(n || 0).toLocaleString('ko-KR'); }
   function childColor(child) { return child === 'Y' ? 'var(--child-y)' : 'var(--child-h)'; }
   function dayLabel(i) { return DAY_LABELS[((i % 7) + 7) % 7]; }
+
+  // ── 주간 리셋 일시 (매주 토요일 14:00, 한국 시간 기준) ───────────
+  var KST_MS = 9 * 3600 * 1000;
+  var WEEK_MS = 7 * 24 * 3600 * 1000;
+  var RESET_DOW = ['일', '월', '화', '수', '목', '금', '토'];
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  // 토요일 14:00 전이면 오늘 14:00, 그 뒤(토요일 14:00 이후~금요일)면 다가오는 토요일 14:00
+  function resetTimes(nowMs) {
+    var now = typeof nowMs === 'number' ? nowMs : Date.now();
+    var k = new Date(now + KST_MS);
+    var daysSinceSat = (k.getUTCDay() + 1) % 7;
+    var thisSat14 = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate(), 14, 0, 0) -
+      KST_MS - daysSinceSat * 24 * 3600 * 1000;
+    var next = thisSat14 > now ? thisSat14 : thisSat14 + WEEK_MS;
+    return { prev: next - WEEK_MS, next: next };
+  }
+  function resetLabel(ms, nowMs) {
+    var d = new Date(ms + KST_MS);
+    var now = new Date((typeof nowMs === 'number' ? nowMs : Date.now()) + KST_MS);
+    var sameDay = d.getUTCFullYear() === now.getUTCFullYear() &&
+      d.getUTCMonth() === now.getUTCMonth() && d.getUTCDate() === now.getUTCDate();
+    var time = pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes());
+    if (sameDay) return '오늘 ' + time;
+    return (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + '(' + RESET_DOW[d.getUTCDay()] + ') ' + time;
+  }
+  function resetBanner(nowMs) {
+    var t = resetTimes(nowMs);
+    return '' +
+      '<div class="reset-banner" role="note">' +
+        '<span class="reset-ico" aria-hidden="true">🔄</span>' +
+        '<span class="reset-line">매주 토요일 14:00 리셋 · 다음 <b>' + esc(resetLabel(t.next, nowMs)) + '</b></span>' +
+      '</div>';
+  }
   function normPw(v) {
     return String(v == null ? '' : v).normalize('NFC').replace(/\u200B/g, '').replace(/\s/g, '');
   }
@@ -397,7 +430,8 @@
     } else if (!st) {
       body = errorCard(S.error || '불러오지 못했어요.', 'retry-child', 'open-settings');
     } else {
-      body = summaryCard(st, 'retry-child', false) +
+      body = resetBanner() +
+        summaryCard(st, 'retry-child', false) +
         overviewCard(st, false) +
         missionSection(st, child, false);
     }
@@ -554,7 +588,8 @@
     } else if (!S.parent) {
       body = errorCard(S.parentError || '두 아이 현황을 불러오지 못했어요.', 'retry-parent', 'open-settings');
     } else {
-      body = parentChildCard(S.parent.H) + parentChildCard(S.parent.Y) +
+      body = resetBanner() +
+        parentChildCard(S.parent.H) + parentChildCard(S.parent.Y) +
         '<p class="small muted center" style="margin:2px 4px 0">카드를 눌러 토~금 7칸을 직접 체크할 수 있어요(부모 모드).<br>' +
         '미션 편집은 구글 시트에 바로 저장되고, 아이 화면에도 곧바로 보여요.</p>';
     }

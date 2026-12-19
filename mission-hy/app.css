@@ -176,6 +176,23 @@ a { color: var(--amber-deep); }
 }
 .sum-note { margin-top: 8px; font-size: 11px; color: var(--muted); }
 
+/* 리셋 안내 */
+.reset-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 2px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--amber-soft);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.35;
+}
+.reset-banner .reset-ico { flex: none; font-size: 13px; line-height: 1; }
+.reset-banner .reset-line { flex: 1; min-width: 0; }
+.reset-banner b { font-weight: 700; color: var(--amber-deep); white-space: nowrap; }
+
 /* 이번 주 한눈에 */
 .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
 .ovcell {
