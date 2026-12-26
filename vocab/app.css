@@ -389,9 +389,9 @@ ol, ul { list-style: none; }
 .ocrx { width: 34px; height: 34px; border-radius: 12px; background: #fff; border: 1.5px solid var(--line); font-size: 22px; line-height: 1; color: var(--sub); }
 .ocrlead { font-size: 12.5px; color: var(--sub); line-height: 1.55; background: #fff; padding: 10px 12px; border-radius: 14px; margin-bottom: 10px; }
 .ocrlead b { color: var(--ink); }
-.ocrpick { display: block; }
-.ocrpick input { display: none; }
-.ocrpick span { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 14px; border-radius: 16px; background: linear-gradient(135deg, #22C55E, #0EA5E9); color: #fff; font-weight: 900; font-size: 15px; text-align: center; }
+.ocrpick { display: block; position: relative; border-radius: 16px; overflow: hidden; }
+.ocrpick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0; font-size: 16px; }
+.ocrpick span { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 14px; border-radius: 16px; background: linear-gradient(135deg, #22C55E, #0EA5E9); color: #fff; font-weight: 900; font-size: 15px; text-align: center; pointer-events: none; }
 .ocrthumbs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
 .ocrthumb { width: 26px; height: 26px; display: grid; place-items: center; background: #DBEAFE; color: #1E40AF; border-radius: 8px; font-size: 11px; font-weight: 800; }
 .ocrthumbnote { font-size: 12px; color: var(--sub); font-weight: 700; }
