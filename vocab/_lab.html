@@ -1,0 +1,42 @@
+---
+layout: null
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>art lab (temporary)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { margin: 0; background: #0F172A; font-family: 'Malgun Gothic', sans-serif; }
+  .grid { display: grid; grid-template-columns: repeat(3, 300px); gap: 10px; padding: 12px; justify-content: center; }
+  .cell { background: #fff; border-radius: 10px; overflow: hidden; }
+  .cell svg { display: block; width: 300px; height: auto; }
+  .cap { font-size: 12px; font-weight: 700; color: #111827; padding: 3px 8px 5px; }
+</style>
+</head>
+<body>
+<div class="grid" id="g"></div>
+<script src="art-core.js"></script>
+<script src="art-a.js"></script>
+<script src="art-b.js"></script>
+<script src="words-1.js"></script>
+<script src="words-2.js"></script>
+<script src="words-3.js"></script>
+<script src="words-4.js"></script>
+<script src="words-5.js"></script>
+<script src="words-6.js"></script>
+<script>
+(function () {
+  var cat = (location.hash || '#polysemy').slice(1);
+  var words = window.VOCAB_WORDS.filter(function (w) { return w.cat === cat; });
+  document.getElementById('g').innerHTML = words.map(function (w) {
+    return '<div class="cell"><svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">' + window.VOCAB_ART[w.id](w.id) + '</svg>' +
+      '<div class="cap">' + w.word + ' · ' + w.coreTitle + '</div></div>';
+  }).join('');
+})();
+</script>
+</body>
+</html>
