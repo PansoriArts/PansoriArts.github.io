@@ -710,6 +710,7 @@
 
   /* ── 클릭 처리 ── */
   function onClick(e) {
+    if (e.target && e.target.classList && e.target.classList.contains('modal-back')) { closeModal(); return; }
     var el = e.target && e.target.closest ? e.target.closest('[data-act],[data-go],[data-node]') : null;
     if (!el) return;
     if (el.hasAttribute('data-node')) {
@@ -809,7 +810,7 @@
         toast(byId[id].word + ' 을(를) 내 단어장에서 뺐어요.');
         break;
       case 'reset-ask':
-        openModal('<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><h3 id="mtitle">학습 데이터를 초기화할까요?</h3><p>담은 단어, 외운 표시, 내가 쓴 문장, 퀴즈 기록이 모두 지워져요. 이 기기에서만 저장된 내용이라 되돌릴 수 없어요.</p><div class="mbtns"><button class="btn" data-act="modal-cancel">취소</button><button class="btn danger" data-act="modal-ok">초기화</button></div></div>');
+        openModal('<div class="modal-back"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><h3 id="mtitle">학습 데이터를 초기화할까요?</h3><p>담은 단어, 외운 표시, 내가 쓴 문장, 퀴즈 기록이 모두 지워져요. 이 기기에서만 저장된 내용이라 되돌릴 수 없어요.</p><div class="mbtns"><button class="btn" data-act="modal-cancel">취소</button><button class="btn danger" data-act="modal-ok">초기화</button></div></div></div>');
         break;
       case 'modal-cancel': closeModal(); break;
       case 'modal-ok':
