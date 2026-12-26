@@ -163,8 +163,9 @@
   }
   function isReview(id) {
     var s = state.study[id]; if (!s || !s.attempts) return false;
+    if (s.mastery >= 3) return false;
     if (s.wrong > 0 || s.mastery < 2) return true;
-    return !!(s.nextReviewAt && s.nextReviewAt <= Date.now() && s.mastery < 3);
+    return !!(s.nextReviewAt && s.nextReviewAt <= Date.now());
   }
   function reviewPool() {
     return META.words.filter(function (m) { return isReview(m.id); }).map(function (m) { return m.id; });
@@ -1341,6 +1342,7 @@
         toast((on ? '내 단어장에 담았어요: ' : '내 단어장에서 뺐어요: ') + (byId[id] ? byId[id].word : id));
         break;
       case 'open': go('#/learn/' + id); break;
+      case 'ocr-open': ocrOpen(); break;
       case 'start-learn':
         if (!state.selected.length) { toast('먼저 학습할 단어를 골라 주세요. 단어 옆 ○를 누르거나 ‘추천 10개 담기’를 눌러 보세요.'); break; }
         go('#/learn'); break;
