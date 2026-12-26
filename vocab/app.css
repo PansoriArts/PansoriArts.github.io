@@ -173,7 +173,7 @@ ol, ul { list-style: none; }
 
 /* 뉘앙스 스펙트럼 */
 .spectrum { margin-top: 10px; }
-.specbar { position: relative; height: 18px; border-radius: 999px; background: linear-gradient(90deg, #BFDBFE, #6366F1 50%, #F472B6); margin: 20px 14px 8px; }
+.specbar { position: relative; height: 18px; border-radius: 999px; background: linear-gradient(90deg, #BFDBFE, #6366F1 50%, #F472B6); margin: 38px 14px 8px; }
 .specdot { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid #6366F1; transform: translate(-50%, -50%); }
 .specdot.cur { width: 22px; height: 22px; border: 4px solid var(--accent); box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.22); }
 .specdot .flag { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); padding: 3px 8px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 800; white-space: nowrap; }
@@ -287,4 +287,13 @@ ol, ul { list-style: none; }
 
 @media (min-width: 560px) {
   .view { padding-left: 18px; padding-right: 18px; }
+}
+@media (max-width: 400px) {
+  .selcount em { display: none; }
+  .selcount { font-size: 12.5px; }
+  .selcount b { font-size: 18px; }
+  .selectbar { padding: 8px 8px 8px 12px; gap: 8px; }
+  .selectbar .btn { padding: 9px 10px; font-size: 12.5px; }
+  .brand .bsub { display: none; }
+  .learn-actions .btn { font-size: 12.5px; padding: 11px 4px; }
 }
