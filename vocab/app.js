@@ -1461,7 +1461,7 @@
   function onInput(e) {
     var t = e.target;
     if (!t) return;
-    if (t.id === 'q') { ui.q = t.value; ui.shown = 50; renderSelectList(); var hint = $('selHintText'); if (hint) hint.textContent = '검색 결과에 맞는 단어를 보고 있어요.'; return; }
+    if (t.id === 'q') { ui.q = t.value; ui.shown = 50; updateSelectDynamic(); return; }
     if (t.id === 'mysent' && learnCur) {
       clearTimeout(sentTimer);
       var id = learnCur.id, val = t.value;
