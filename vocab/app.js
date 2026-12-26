@@ -627,7 +627,7 @@
       '<span class="qbadge">반복 연습 ①</span>' +
       '<h2>내 단어장 3단계 퀴즈</h2>' +
       '<p class="modedesc">담은 단어 중 최대 6개를 뽑아 <b>핵심 이미지 → 문맥 빈칸 → 짝꿍 표현</b> 3단계로 풀어요. 매번 셔플되고, 틀린 단어만 다시 풀거나 한 바퀴 더 반복할 수 있어요.</p>' +
-      '<p class="poolnote' + (selN ? '' : ' warn') + '">' + (selN ? '내 단어장 ' + selN + '개에서 최대 6개(18문제)를 출제해요.' : '아직 담은 단어가 없어요. [단어 고르기]에서 단어를 담아 주세요.') + '</p>' +
+      '<p class="poolnote' + (selN ? '' : ' warn') + '">' + (selN ? '내 단어장 ' + selN + '개에서 최대 6개(최대 ' + (Math.min(selN, 6) * 3) + '문제)를 출제해요.' : '아직 담은 단어가 없어요. [단어 고르기]에서 단어를 담아 주세요.') + '</p>' +
       '<button class="btn primary big" data-act="mode-3stage"' + (selN ? '' : ' disabled') + '>3단계 퀴즈 시작</button>' +
       '</div>' +
       '<div class="card modecard">' +
@@ -701,7 +701,7 @@
     }
     view.innerHTML =
       '<section class="page">' +
-      '<div class="qtop"><span class="qstage">' + (quiz.title ? quiz.title + ' · ' : '') + STAGES[q.stage].name + '</span><span class="qcount">' + (quiz.i + 1) + ' / ' + total + '</span></div>' +
+      '<div class="qtop"><span class="qstage">' + (quiz.title ? quiz.title + ' · ' : '') + STAGES[q.stage].name + '</span><span class="qcount">' + (quiz.i + 1) + ' / ' + total + '</span><button class="qquit" data-act="quiz-quit">그만하기</button></div>' +
       '<div class="qprog"><i style="width:' + Math.round(((quiz.i + (quiz.answered ? 1 : 0)) / total) * 100) + '%"></i></div>' +
       '<div class="card qcard">' + head + body + '<div class="qchoices">' + choices + '</div>' + feed + '</div>' +
       '</section>';
@@ -784,7 +784,7 @@
       var hintKo = masked.indexOf('_____') >= 0 ? '' : ' (' + col.ko + ')';
       view.innerHTML =
         '<section class="page">' +
-        '<div class="qtop"><span class="qstage">짝꿍 표현 플래시카드</span><span class="qcount">남은 카드 ' + fc.queue.length + ' / ' + fc.total + '</span></div>' +
+        '<div class="qtop"><span class="qstage">짝꿍 표현 플래시카드</span><span class="qcount">남은 카드 ' + fc.queue.length + ' / ' + fc.total + '</span><button class="qquit" data-act="quiz-quit">그만하기</button></div>' +
         '<div class="qprog"><i style="width:' + Math.round((fc.known / fc.total) * 100) + '%"></i></div>' +
         '<div class="card flashcard" data-act="fc-flip">' +
         '<div class="flash-top">앞면 · 이 콜로케이션 힌트가 떠오르는 단어는?</div>' +
@@ -797,7 +797,7 @@
       var colsHtml = w.collocations.map(function (c) { return '<li><b>' + esc(c.phrase) + '</b> — ' + esc(c.ko) + '</li>'; }).join('');
       view.innerHTML =
         '<section class="page">' +
-        '<div class="qtop"><span class="qstage">짝꿍 표현 플래시카드</span><span class="qcount">남은 카드 ' + fc.queue.length + ' / ' + fc.total + '</span></div>' +
+        '<div class="qtop"><span class="qstage">짝꿍 표현 플래시카드</span><span class="qcount">남은 카드 ' + fc.queue.length + ' / ' + fc.total + '</span><button class="qquit" data-act="quiz-quit">그만하기</button></div>' +
         '<div class="qprog"><i style="width:' + Math.round((fc.known / fc.total) * 100) + '%"></i></div>' +
         '<div class="card flashcard back">' +
         '<div class="flash-top">뒷면 · 정답</div>' +
@@ -1413,6 +1413,7 @@
         }
         break;
       case 'quiz-new': resetQuizModes(); renderQuiz(); break;
+      case 'quiz-quit': resetQuizModes(); renderQuiz(); window.scrollTo(0, 0); break;
       case 'fc-flip': if (fc && fc.queue.length) { fc.flipped = !fc.flipped; renderFlash(); } break;
       case 'fc-know': flashNext(true); break;
       case 'fc-again': flashNext(false); break;
