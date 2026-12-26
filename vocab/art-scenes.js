@@ -149,11 +149,11 @@
     /* 단어별 랜덤 장식 */
     for (var i = 0; i < 5; i++) {
       var dx = 20 + r() * 280, dy = 26 + r() * 126, dr = 2 + r() * 4;
-      s += C(dx.toFixed(1), dy.toFixed(1), dr.toFixed(1), W, 'opacity="' + (0.35 + r() * 0.35).toFixed(2) + '"');
+      s += C(Math.round(dx * 10) / 10, Math.round(dy * 10) / 10, Math.round(dr * 10) / 10, W, 'opacity="' + (0.35 + r() * 0.35).toFixed(2) + '"');
     }
     for (var j = 0; j < 2; j++) {
       var sx = 40 + r() * 240, sy = 30 + r() * 90;
-      s += star(sx.toFixed(1), sy.toFixed(1), (4 + r() * 4).toFixed(1), 'rgba(255,255,255,0.85)');
+      s += star(Math.round(sx * 10) / 10, Math.round(sy * 10) / 10, Math.round((4 + r() * 4) * 10) / 10, 'rgba(255,255,255,0.85)');
     }
     /* 바닥 그림자 띠 */
     s += R(0, 166, 320, 34, 'rgba(255,255,255,0.42)');
