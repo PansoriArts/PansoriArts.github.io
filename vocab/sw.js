@@ -1,7 +1,7 @@
-/* 그림으로 배우는 중학 영단어 — 홈 화면에 추가했을 때 화면 껍데기를 저장해 둡니다.
+/* 그림으로 배우는 초·중등 영단어 — 홈 화면에 추가했을 때 화면 껍데기를 저장해 둡니다.
    평소에는 늘 새 파일을 먼저 받아 오고(고친 내용이 바로 보이게),
    인터넷이 없을 때만 저장해 둔 껍데기로 엽니다. */
-var CACHE = 'vocab-image-shell-v5';
+var CACHE = 'vocab-image-shell-v6';
 var SHELL = ['./', './index.html', './app.css', './app.js',
   './art-core.js', './art-a.js', './art-b.js', './art-scenes.js',
   './data/index.json',

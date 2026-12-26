@@ -1,11 +1,12 @@
-/* 그림으로 배우는 중학 영단어 v2 — 1,200+ 단어 · 짝꿍 표현 연결망 · 반복 연습 · 교과서 사진 OCR
+/* 그림으로 배우는 초·중등 영단어 v3 — 1,600+ 단어(초등 필수 843 + 중학 769) · 짝꿍 표현 연결망 · 반복 연습 · 교과서 사진 OCR
    모든 기록(선택한 단어·학습 상태·내 문장)은 브라우저 localStorage에만 저장합니다. */
 (function () {
   'use strict';
 
   var META = null;
   var byId = {}, byWord = {}, FULL = {}, chunkState = {}, chunkWaiters = {};
-  var CATS = [], catById = {}, LEVELS = ['중1', '중2', '중3'];
+  var CATS = [], catById = {}, LEVELS = (META && META.levels) ? META.levels : ['초등', '중1', '중2', '중3'];
+  var LVCLS = { '초등': 'elem', '중1': 'm1', '중2': 'm2', '중3': 'm3' };
   var RECOMMEND = ['break', 'curious', 'predict', 'support', 'adapt', 'protect', 'improve', 'imagine', 'respect', 'create'];
   var STORE = 'vocab-image-v2', V1 = 'vocab-image-v1';
   var DAY = 24 * 60 * 60 * 1000;
@@ -36,6 +37,7 @@
   function toast(msg) { toastEl.textContent = msg; toastEl.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2600); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function catName(id) { return catById[id] ? catById[id].name : id; }
+  function lvlBadge(level) { return '<span class="lvl lv-' + (LVCLS[level] || 'm1') + '">' + esc(level) + '</span>'; }
   function hashStr(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
 
@@ -181,7 +183,7 @@
   function renderTopbar() {
     if (!META) return;
     topbar.innerHTML =
-      '<div class="brand"><span class="logo">A</span><b>단어그림</b><span class="bsub">중학 영단어 ' + META.total.toLocaleString() + '</span></div>' +
+      '<div class="brand"><span class="logo">A</span><b>단어그림</b><span class="bsub">초·중등 영단어 ' + META.total.toLocaleString() + '</span></div>' +
       '<button class="mychip" data-go="my">내 단어 <b>' + state.selected.length + '</b></button>';
   }
   var ICONS = {
@@ -261,7 +263,7 @@
     return '<div class="wcard' + (on ? ' on' : '') + '" data-cat="' + w.cat + '">' +
       '<button class="wcheck" data-act="toggle" data-id="' + w.id + '" aria-pressed="' + on + '" aria-label="' + esc(w.word) + ' ' + (on ? '선택 해제' : '선택') + '"><i>✓</i></button>' +
       '<button class="wmain" data-act="open" data-id="' + w.id + '">' +
-      '<div class="wrow"><span class="wword">' + esc(w.word) + '</span><span class="wipa">' + esc(w.ipa) + '</span><span class="lvl">' + w.level + '</span>' +
+      '<div class="wrow"><span class="wword">' + esc(w.word) + '</span><span class="wipa">' + esc(w.ipa) + '</span>' + lvlBadge(w.level) +
       (due ? '<span class="duechip">복습</span>' : '') + mchipHtml(w.id) + '</div>' +
       '<div class="wsub"><span class="catdot"></span>' + catName(w.cat) + ' · ' + esc(w.pos) + '</div>' +
       '<div class="wtitle"><b>' + esc(w.coreTitle) + '</b> — ' + esc(w.ko) + '</div>' +
@@ -272,9 +274,9 @@
       CATS.map(function (c) {
         return '<button class="chip' + (ui.cat === c.id ? ' on' : '') + '" data-act="f-cat" data-v="' + c.id + '"><span class="cd" style="background:' + c.color + '"></span>' + esc(c.name) + '</button>';
       }).join('');
-    var lvlHtml = '<button class="chip' + (ui.level === 'all' ? ' on' : '') + '" data-act="f-level" data-v="all">학년 전체</button>' +
+    var lvlHtml = '<button class="chip' + (ui.level === 'all' ? ' on' : '') + '" data-act="f-level" data-v="all">전체</button>' +
       LEVELS.map(function (l) {
-        return '<button class="chip' + (ui.level === l ? ' on' : '') + '" data-act="f-level" data-v="' + l + '">' + l + '</button>';
+        return '<button class="chip lvchip lv-' + (LVCLS[l] || 'm1') + (ui.level === l ? ' on' : '') + '" data-act="f-level" data-v="' + l + '">' + l + '</button>';
       }).join('');
     var stHtml = STATUSES.map(function (s) {
       return '<button class="chip' + (ui.status === s.id ? ' on' : '') + '" data-act="f-status" data-v="' + s.id + '">' + s.name + '</button>';
@@ -287,7 +289,7 @@
       '</div>' +
       '<button class="ocrbtn" data-act="ocr-open"><span class="ocricon">📷</span><span><b>교과서 사진으로 단어 찾기</b><em>사진을 찍어 올리면 필수 단어를 찾아 담아 드려요</em></span></button>' +
       '<div class="searchwrap"><input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="영어·한글 검색 (예: apple, 사과)" value="' + esc(ui.q) + '"><button class="clear" data-act="clear-q" aria-label="검색어 지우기">×</button></div>' +
-      '<div class="chips" aria-label="학년">' + lvlHtml + '</div>' +
+      '<div class="chips" aria-label="학년·단계">' + lvlHtml + '</div>' +
       '<div class="chips" aria-label="카테고리">' + catsHtml + '</div>' +
       '<div class="chips" aria-label="학습 상태">' + stHtml + '</div>' +
       '<div class="tools">' +
@@ -534,7 +536,7 @@
       '</div>' +
       (preview ? '<div class="previewbar"><span>내 단어장에 없는 단어를 미리 보는 중이에요</span><button class="btn" data-act="add-preview" data-id="' + w.id + '">' + (state.selected.indexOf(w.id) >= 0 ? '담김 ✓' : '단어장에 담기') + '</button></div>' : '') +
       '<article class="word-hero" data-cat="' + w.cat + '">' +
-      '<div class="hero-meta"><span class="hero-cat">' + catName(w.cat) + '</span><span class="lvl">' + w.level + '</span><span class="hero-pos">' + esc(w.pos) + '</span>' +
+      '<div class="hero-meta"><span class="hero-cat">' + catName(w.cat) + '</span>' + lvlBadge(w.level) + '<span class="hero-pos">' + esc(w.pos) + '</span>' +
       '<span class="mchip m' + mst + '">' + MNAMES[mst] + '</span>' +
       (s && s.attempts ? '<span class="hero-study">학습 ' + s.attempts + '회 · 맞힘 ' + s.correct + ' · 틀림 ' + s.wrong + '</span>' : '') + '</div>' +
       '<div class="hero-word"><h1>' + esc(w.word) + '</h1><button class="speak" data-act="say" data-text="' + esc(w.word) + '">🔊 발음 듣기</button></div>' +
@@ -971,7 +973,7 @@
         return '<div class="myitem" data-cat="' + w.cat + '">' +
           '<button class="wcheck' + (mst >= 3 ? ' on' : '') + '" data-act="master-toggle" data-id="' + id + '" aria-pressed="' + (mst >= 3) + '" aria-label="' + esc(w.word) + ' 숙달 표시"><i>✓</i></button>' +
           '<div class="myinfo">' +
-          '<div class="myword">' + esc(w.word) + ' <span class="lvl">' + w.level + '</span><span class="wipa">' + esc(w.ipa) + '</span><span class="mchip m' + mst + '">' + MNAMES[mst] + '</span></div>' +
+          '<div class="myword">' + esc(w.word) + ' ' + lvlBadge(w.level) + '<span class="wipa">' + esc(w.ipa) + '</span><span class="mchip m' + mst + '">' + MNAMES[mst] + '</span></div>' +
           '<div class="mymean">' + esc(w.ko) + '</div>' +
           (sent ? '<div class="mysent">“' + esc(sent) + '”</div>' : '') +
           '<div class="myquiz">' + (s && s.attempts ? '학습 ' + s.attempts + '회 · 맞힘 ' + s.correct + ' · 틀림 ' + s.wrong + (s.nextReviewAt && s.mastery < 3 && s.nextReviewAt <= Date.now() ? ' · 복습 때예요' : '') : '아직 학습 기록 없음') + '</div>' +
@@ -1192,7 +1194,7 @@
       return '<label class="ocrrow' + (on ? ' on' : '') + '" data-cat="' + m.cat + '">' +
         '<input type="checkbox" data-act="ocr-check" data-id="' + r.id + '"' + (on ? ' checked' : '') + '>' +
         '<span class="ocrinfo"><span class="ocrword">' + esc(m.word) + '</span><span class="wipa">' + esc(m.ipa) + '</span>' +
-        '<span class="lvl">' + m.level + '</span>' + (inSel ? '<span class="insel">내 단어장 ✓</span>' : '') +
+        lvlBadge(m.level) + (inSel ? '<span class="insel">내 단어장 ✓</span>' : '') +
         '<span class="ocrcount">' + r.count + '회 등장</span>' +
         '<span class="ocrko">' + esc(m.coreTitle) + ' — ' + esc(m.ko) + '</span></span></label>';
     }).join('');
@@ -1207,7 +1209,7 @@
     modalRoot.innerHTML =
       '<div class="modal-back ocrback" data-act="ocr-close-bg"><div class="ocrpanel" role="dialog" aria-modal="true" aria-labelledby="ocrTitle">' +
       '<div class="ocrhead"><h3 id="ocrTitle">📷 교과서 사진으로 단어 찾기</h3><button class="ocrx" data-act="ocr-close" aria-label="닫기">×</button></div>' +
-      '<p class="ocrlead">영어 교과서 페이지를 사진으로 찍어 올리면, 이 앱의 <b>중학 필수 단어 ' + META.total.toLocaleString() + '개</b>와 맞는 단어만 찾아 담아 드려요. <b>사진은 외부 서버로 보내지 않고 이 기기 안에서만</b> 읽어요. 첫 실행 때 인식 모델을 내려받느라 몇 초 걸릴 수 있어요.</p>' +
+      '<p class="ocrlead">영어 교과서 페이지를 사진으로 찍어 올리면, 이 앱의 <b>초·중등 필수 단어 ' + META.total.toLocaleString() + '개</b>와 맞는 단어만 찾아 담아 드려요. <b>사진은 외부 서버로 보내지 않고 이 기기 안에서만</b> 읽어요. 첫 실행 때 인식 모델을 내려받느라 몇 초 걸릴 수 있어요.</p>' +
       '<label class="ocrpick"><input id="ocrFiles" type="file" accept="image/*" multiple><span>📸 사진 선택 / 촬영 (최대 10장)</span></label>' +
       '<div class="ocrthumbs" id="ocrThumbs"></div>' +
       '<div class="ocrprog" id="ocrProg"></div>' +

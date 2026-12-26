@@ -1,4 +1,4 @@
-/* 그림으로 배우는 중학 영단어 — 모바일 우선 스타일 */
+/* 그림으로 배우는 초·중등 영단어 — 모바일 우선 스타일 */
 :root {
   --bg: #F4F6FC;
   --card: #FFFFFF;
@@ -92,6 +92,13 @@ ol, ul { list-style: none; }
 .wtitle { font-size: 13px; color: var(--sub); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .wtitle b { color: var(--ink); font-weight: 800; }
 .lvl { display: inline-block; padding: 2px 7px; border-radius: 8px; font-size: 10.5px; font-weight: 800; background: var(--cs, #EEF2FF); color: var(--c, #4338CA); }
+/* 학년·단계 배지: 초등은 따뜻한 노랑, 중1~중3은 하늘·남색·보라로 한눈에 구별 */
+.lvl.lv-elem { background: #FEF3C7; color: #92400E; box-shadow: inset 0 0 0 1px #FBBF24; }
+.lvl.lv-m1 { background: #E0F2FE; color: #0369A1; }
+.lvl.lv-m2 { background: #E0E7FF; color: #3730A3; }
+.lvl.lv-m3 { background: #F3E8FF; color: #6B21A8; }
+.chip.lvchip.lv-elem { background: #FFFBEB; border-color: #FBBF24; color: #92400E; }
+.chip.lvchip.lv-elem.on { background: #D97706; border-color: #D97706; color: #fff; }
 .catdot, .lvl, .catpill, .hero-cat { --c: var(--cc, #4F46E5); --cs: var(--ccs, #EEF0FF); }
 [data-cat="polysemy"] { --cc: #4F46E5; --ccs: #EEF0FF; }
 [data-cat="emotion"] { --cc: #E11D48; --ccs: #FFE4E6; }
